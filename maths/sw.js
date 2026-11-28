@@ -2,7 +2,7 @@
    Hors-ligne complet, mise à jour annoncée (jamais de skipWaiting silencieux). */
 'use strict';
 
-const CACHE = 'mzs-97e563b7b9';
+const CACHE = 'mzs-9bc54cacc7';
 /* Plusieurs apps vivent sur le même domaine (l'app STMG à la racine, celle-ci dans /maths/).
    Chacune ne nettoie QUE ses caches (même préfixe) et ne sert QUE son dossier. */
 const PREFIXE = 'mzs-';
@@ -19,6 +19,7 @@ const ASSETS = [
   './vues/test.js', './vues/erreurs.js', './vues/coach.js', './vues/micro-ds.js',
   './vues/epreuve.js', './vues/papier.js', './vues/reglages.js', './vues/onboarding.js',
   './vues/albert.js', './vues/albert-test.js', './vues/albert-oral.js', './albert/albert-donnees.js',
+  './vues/logique.js',
   './app.js', './techniques.js', './assistant.js',
   './papier/papier-a.js', './papier/papier-b.js', './papier/papier-c.js', './papier/papier-d.js',
   './skills/skills-p1.js', './skills/skills-p2.js', './skills/skills-p3.js', './skills/skills-p4.js',

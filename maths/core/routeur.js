@@ -37,7 +37,9 @@ const VUES = {
   albertTest:      'vAlbertTest',
   albertRun:       'runAlbertTest',
   albertOral:      'vAlbertOral',
-  albertEntretien: 'runAlbertEntretien'
+  albertEntretien: 'runAlbertEntretien',
+  logique:         'vLogique',
+  logiqueRun:      'runLogique'
 };
 
 /* Onglet parent de chaque route (pour aria-current). */
@@ -46,11 +48,12 @@ const _rtParent = {
   cm:'accueil', seance:'accueil', micro:'accueil',
   test:'coach', ds:'coach', epreuve:'coach', epreuveRun:'coach', methode:'coach', regles:'coach',
   reglages:null, bilan:null, onboarding:null,
-  albert:'coach', albertLecon:'coach', albertTest:'coach', albertRun:'coach', albertOral:'coach', albertEntretien:'coach'
+  albert:'coach', albertLecon:'coach', albertTest:'coach', albertRun:'coach', albertOral:'coach', albertEntretien:'coach',
+  logique:'coach', logiqueRun:'coach'
 };
 
 /* Routes qu'un rechargement ne doit jamais restaurer (un parcours ne reprend pas à froid). */
-const _rtVolatiles = ['seance', 'epreuveRun', 'bilan', 'onboarding', 'ds', 'micro', 'albertRun', 'albertEntretien'];
+const _rtVolatiles = ['seance', 'epreuveRun', 'bilan', 'onboarding', 'ds', 'micro', 'albertRun', 'albertEntretien', 'logiqueRun'];
 
 /* Parcours qui démarrent dès leur rendu : l'historique (retour, avance) ne les relance jamais,
    il rend leur écran de départ. Les autres vues reçoivent params.retour et décident
@@ -61,7 +64,8 @@ const _rtRetour = {seance: 'accueil', micro: 'accueil', albertEntretien: 'albert
 const _rtSortie = {seance: 'la séance', micro: 'les 5 minutes', cm: 'le sprint', test: 'le test', ds: 'le DS',
                    epreuveRun: 'l\'épreuve', erreurs: 'le cahier', accueil: 'le rappel', papierEx: 'l\'exercice',
                    bilan: 'le bilan', onboarding: 'le bilan',
-                   albertRun: 'le test blanc', albertEntretien: 'l\'entretien blanc'};
+                   albertRun: 'le test blanc', albertEntretien: 'l\'entretien blanc',
+                   logiqueRun: 'le bloc'};
 
 /* État de la vue courante : une vue pose sa garde et son drapeau « parcours en cours ».
    Propriété de window (jamais de déclaration lexicale) pour rester accessible partout. */
@@ -108,6 +112,7 @@ async function nav(v, params){
     const i = await ouvrirFeuille({
       titre: 'Quitter ' + (_rtSortie[vc.v] || 'la série') + ' ?',
       texte: vc.v === 'albertEntretien' ? 'L\'entretien ne sera pas évalué : rien n\'est enregistré.'
+           : vc.v === 'logiqueRun' ? 'Le bloc s\'arrête ici : tes réponses et le temps passé sont gardés.'
            : copie ? 'Ta copie ne sera pas corrigée : aucune réponse n\'est comptée.'
                    : 'Ton étape en cours est perdue, les réponses déjà données sont gardées.',
       boutons: [{label: 'Rester'}, {label: 'Quitter', style: 'danger'}]
@@ -168,7 +173,8 @@ async function nav(v, params){
 }
 
 /* Sortie d'un parcours par le bouton « Quitter » de l'en-tête : passe par la garde. */
-function quitterParcours(){ return nav('accueil'); }
+/* Dans un espace sans navigation des maths (Albert, Logique), on revient à l'écran d'accueil de l'espace. */
+function quitterParcours(){ return nav(document.documentElement.dataset.espace || 'accueil'); }
 
 /* Bouton retour du navigateur / geste iOS. */
 addEventListener('popstate', e => {

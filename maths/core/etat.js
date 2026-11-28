@@ -37,7 +37,8 @@ function defState(){ return {
   compteurs: { reparees: 0 },
   bilans: {},                             // 'AAAA-Www' : bilan hebdomadaire
   cdj: {},                                // 'AAAA-MM-JJ' : calcul du jour, 400 maximum
-  albert: { v: 1, dateCible: '', tests: [], enCours: null, entretiens: [], bt: {}, checklist: {}, notes: {} }   // module Objectif Albert
+  albert: { v: 1, dateCible: '', tests: [], enCours: null, entretiens: [], bt: {}, checklist: {}, notes: {} },  // module Objectif Albert
+  logique: { v: 1, niv: {}, jours: {} }    // entraînement Logique : niveau par bloc (1 à 5), et par jour 'AAAA-MM-JJ' : {bloc : {n, ok, ms}}
 }; }
 
 /* État courant. Toujours lu par référence : ne jamais le remplacer sans passer par migrer(). */
@@ -129,6 +130,28 @@ function _etatAccueillirAjouts(){
   });
 }
 
+/* ---------- entraînement Logique : S.logique complété et assaini (idempotent) ----------
+   niv : {bloc : palier 1 à 5} ; jours : {'AAAA-MM-JJ' : {bloc : {n, ok, ms}}}, 120 jours au plus.
+   Tout est forcé en nombres finis : un état importé ne doit jamais injecter de HTML. */
+function _etatLogique(){
+  const D = defState().logique;
+  if (!S.logique || typeof S.logique !== 'object' || Array.isArray(S.logique)) S.logique = D;
+  const L = S.logique, fini = x => { const n = Number(x); return isFinite(n) ? n : 0; };
+  ['niv', 'jours'].forEach(k => { if (!L[k] || typeof L[k] !== 'object' || Array.isArray(L[k])) L[k] = {}; });
+  Object.keys(L.niv).forEach(b => { L.niv[b] = Math.max(1, Math.min(5, Math.round(fini(L.niv[b])) || 1)); });
+  Object.keys(L.jours).forEach(j => {
+    const J = L.jours[j];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(j) || !J || typeof J !== 'object' || Array.isArray(J)){ delete L.jours[j]; return; }
+    Object.keys(J).forEach(b => {
+      const x = J[b];
+      if (!x || typeof x !== 'object'){ delete J[b]; return; }
+      J[b] = {n: fini(x.n), ok: fini(x.ok), ms: fini(x.ms)};
+    });
+  });
+  const cles = Object.keys(L.jours).sort();
+  if (cles.length > 120) cles.slice(0, cles.length - 120).forEach(j => { delete L.jours[j]; });
+}
+
 /* ---------- module Objectif Albert : S.albert complété sans rien perdre (idempotent) ----------
    Sous-version propre au module (S.albert.v) : SCHEMA ne bouge jamais pour lui. */
 function _etatAlbert(){
@@ -189,6 +212,7 @@ function migrer(etat){
   ['journal', 'skills', 'papier', 'typErr', 'jalons', 'succes', 'bilans', 'cdj'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
   if (!Array.isArray(S.serie.utilises)) S.serie.utilises = [];
   _etatAlbert();
+  _etatLogique();
   _etatAccueillirAjouts();
 
   if (dejaV2){ S.v = SCHEMA; return S; }
@@ -501,6 +525,8 @@ function etatPoids(e){
     p += Object.keys(e.jalons || {}).length + Object.keys(e.succes || {}).length + ((e.compteurs && e.compteurs.reparees) || 0);
     const A = (e.albert && typeof e.albert === 'object') ? e.albert : {};
     p += 5 * ((Array.isArray(A.tests) ? A.tests.length : 0) + (Array.isArray(A.entretiens) ? A.entretiens.length : 0));
+    const L = (e.logique && typeof e.logique === 'object') ? e.logique : {};
+    Object.values(L.jours || {}).forEach(J => { Object.values(J || {}).forEach(x => { if (x) p += Number(x.n) || 0; }); });
   } catch(x){}
   return p;
 }

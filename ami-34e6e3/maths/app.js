@@ -31,19 +31,29 @@ const _APP_ALB_VUE = /^albert/;
 const _APP_ONGLETS = ['accueil', 'programme', 'erreurs', 'coach'];
 let _appAvantAlbert = 'accueil';
 window.espaceAlbert = () => document.documentElement.classList.contains('espace-albert');
-function _appEspaceAlbert(on){
+/* Deux espaces sans la navigation des maths : 'albert' (Objectif Albert School) et 'logique' (entraînement
+   Logique, écran vLogique, onglet « Logique » de l'app STMG). La classe espace-albert cache la navigation pour les
+   deux ; html[data-espace] dit lequel est ouvert. */
+window.espaceLogique = () => document.documentElement.dataset.espace === 'logique';
+function _appEspaceAlbert(on, quoi){
+  const q = on ? (quoi === 'logique' ? 'logique' : 'albert') : '';
   document.documentElement.classList.toggle('espace-albert', !!on);
-  try { if (on) sessionStorage.setItem('mzsa-espace', 'albert'); else sessionStorage.removeItem('mzsa-espace'); } catch(e){}
+  document.documentElement.dataset.espace = q;
+  try { if (on) sessionStorage.setItem('mzsa-espace', q); else sessionStorage.removeItem('mzsa-espace'); } catch(e){}
   const b = document.getElementById('brand');
-  if (b){ b.textContent = on ? 'Albert School' : 'De zéro au sommet'; b.dataset.v = on ? 'albert' : 'accueil'; }
+  if (b){ b.textContent = q === 'logique' ? 'Logique' : on ? 'Albert School' : 'De zéro au sommet'; b.dataset.v = q || 'accueil'; }
 }
-function _appEntrerAlbert(){
+function _appEntrerAlbert(quoi){
+  const q = quoi === 'logique' ? 'logique' : 'albert', re = q === 'logique' ? /^logique/ : _APP_ALB_VUE;
+  const v = (window.vueCourante && window.vueCourante.v) || '';
   if (!window.espaceAlbert()){
-    const v = window.vueCourante && window.vueCourante.v;
     _appAvantAlbert = _APP_ONGLETS.indexOf(v) >= 0 ? v : 'accueil';
-    _appEspaceAlbert(true);
-    nav('albert');
-  } else if (!_APP_ALB_VUE.test((window.vueCourante && window.vueCourante.v) || '')) nav('albert');
+    _appEspaceAlbert(true, q);
+    nav(q);
+    return;
+  }
+  if (document.documentElement.dataset.espace !== q) _appEspaceAlbert(true, q);
+  if (!re.test(v)) nav(q);
 }
 function _appSortirAlbert(sansNav){
   if (!window.espaceAlbert()) return;
@@ -372,7 +382,7 @@ function raccourcis(){
     if (_appAccord && /^Key[APCE]$/.test(e.code)){
       e.preventDefault();
       _appAccord = 0;
-      if (window.espaceAlbert()){ if (e.code === 'KeyB') nav('albert'); return; }     // l'espace Albert n'a pas d'onglets maths
+      if (window.espaceAlbert()){ if (e.code === 'KeyB') nav(window.espaceLogique() ? 'logique' : 'albert'); return; }     // l'espace Albert n'a pas d'onglets maths
       if (e.code !== 'KeyB') nav({A: 'accueil', P: 'programme', C: 'erreurs', E: 'coach'}[e.code.slice(3)]);
       return;
     }
@@ -391,7 +401,7 @@ function _appAide(){
   const l = [['↵', 'Valider puis continuer'], ['1 à 4', 'Choisir une réponse'], ['Échap', 'Fermer, ou quitter le parcours'],
              ['⌘K', 'Palette de recherche'], ['⌘J', 'Le Prof'], ['⌘,', 'Réglages'],
              ['T', 'Changer de thème'], ['S', 'Couper ou remettre les sons'],
-             window.espaceAlbert() ? ['G puis B', 'Revenir à Objectif Albert'] : ['G puis A P C E', 'Aller à un onglet']];
+             window.espaceAlbert() ? ['G puis B', window.espaceLogique() ? 'Revenir à la séance Logique' : 'Revenir à Objectif Albert'] : ['G puis A P C E', 'Aller à un onglet']];
   ouvrirFeuille({
     classe: 'sheet-aide', titre: 'Raccourcis clavier',
     contenu: '<dl class="kbd-list">' + l.map(x => '<div><dt><kbd>' + x[0] + '</kbd></dt><dd>' + x[1] + '</dd></div>').join('') + '</dl>',
@@ -560,13 +570,16 @@ async function initApp(){
   /* Un contrôle n'attend pas : ./?go=ds ouvre « DS en vue » même avant l'accueil de bienvenue,
      qui se présentera au lancement suivant (rien n'est posé dans le profil ici). */
   /* Espace Albert : demandé par l'adresse, ou repris après un rechargement du cadre */
-  let repris = false;
-  try { repris = sessionStorage.getItem('mzsa-espace') === 'albert'; } catch(e){}
+  let repris = '';
+  try { repris = sessionStorage.getItem('mzsa-espace') || ''; } catch(e){}
   if (!onboarde && go !== 'ds' && !window.espaceAlbert() && typeof window.vOnboarding === 'function') nav('onboarding', {remplace: true});
   else {
     /* le raccourci est consommé : sans lui dans l'adresse, un rechargement rend l'écran courant, pas le raccourci */
     if (go){ try { history.replaceState(history.state, '', location.pathname + location.hash); } catch(e){} }
-    nav(go || routeDepuisHash() || 'accueil', goParams);
+    let depart = go || routeDepuisHash() || 'accueil';
+    /* espace Logique repris après un rechargement : jamais l'écran des maths dont la navigation est cachée */
+    if (window.espaceLogique() && !/^(logique|reglages)/.test(depart)) depart = 'logique';
+    nav(depart, goParams);
   }
 
   /* filets de sécurité de la sauvegarde */
