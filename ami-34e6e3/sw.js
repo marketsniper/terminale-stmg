@@ -1,4 +1,4 @@
-const CACHE = 'amistmg-f29338a430';
+const CACHE = 'amistmg-6e930b9037';
 //  Plusieurs apps cohabitent sur le domaine (perso à la racine, Maths dans /maths/, version partagée dans
 //  son propre dossier). Chacune ne nettoie QUE ses caches (même préfixe) et ne sert QUE son dossier.
 const PREFIX = CACHE.slice(0, CACHE.lastIndexOf('-') + 1);
