@@ -4,7 +4,7 @@
    Versions : index.html appelle chaque fichier avec ?v=<VERSION>. La page est servie réseau d'abord ; les fichiers
    versionnés, cache d'abord. Une page neuve demande donc des URL neuves : jamais un mélange de deux versions.
    À chaque livraison : changer VERSION ici ET les ?v= de index.html. */
-const VERSION = '2026-12-28b';
+const VERSION = '2026-12-28c';
 const CACHE = 'dsp-' + VERSION;
 const PREFIX = CACHE.slice(0, CACHE.lastIndexOf('-') + 1);
 const SCOPE = new URL('./', self.location).pathname;

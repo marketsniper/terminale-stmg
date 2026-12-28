@@ -4,59 +4,100 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#2f5bd0,#15225a);--on:#fff;--card:light-dark(#fff,#1c2036);--ink:light-dark(#131a33,#eef0fa);--mut:light-dark(#4d5674,#b3b9d4);--rule:light-dark(#d5def7,#2c3357);--red:light-dark(#d8433b,#ff7a70);--ok:light-dark(#0b7259,#1f8f72);--mid:light-dark(#8f5400,#a86a12)}
+:root{color-scheme:light dark;--bg:light-dark(#ffd84d,#1c1728);--ink:light-dark(#1c1728,#fff7dc);--card:light-dark(#fff,#2b2440);--cta:light-dark(#1c1728,#ffd84d);--cti:light-dark(#fff,#1c1728);--soft:light-dark(#1c172814,#ffffff17);--acc:#3b6cff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html,body{min-height:100%}
-body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 ui-rounded,system-ui,sans-serif;overflow-x:clip;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.w{max-width:760px;margin:auto}
-.top{display:flex;gap:8px;align-items:center;min-height:48px}.top span{margin-left:auto;font-variant-numeric:tabular-nums}
-button,select,input{font:600 16px ui-rounded,system-ui,sans-serif;min-height:46px;border-radius:12px}
-button{border:2px solid transparent;padding:8px 16px;cursor:pointer;background:var(--card);color:var(--ink)}
-.top button{background:none;color:var(--on);padding:8px 10px}
-button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
-h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:14px 0 6px}
-p{margin:0 0 14px;max-width:62ch}
-.bris{position:relative;background:var(--card);color:var(--ink);border-radius:10px;min-height:330px;padding:16px 22px 22px;display:flex;flex-direction:column;box-shadow:8px 8px 0 -2px #ffffff55,14px 14px 0 -5px #ffffff33;margin:8px 14px 26px 0}
-.bris .m{color:var(--mut);font-size:14px;padding-bottom:10px;border-bottom:2px solid var(--red);display:flex;gap:10px;justify-content:space-between}
-.bris h2{font-size:clamp(26px,5.4vw,36px);line-height:1.15;margin:22px 0 14px;overflow-wrap:break-word}
-#q{outline:0}#lieu{flex:1}#eta{flex:none;max-width:40%}#rep{font-size:18px;line-height:1.55;border-top:1px solid var(--rule);padding-top:14px}#rep table{font-size:15px}
-#rep .x{overflow-x:auto}
-.go{width:100%;min-height:56px;font-size:18px}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.g3 button{color:#fff;min-height:64px;padding:6px;line-height:1.2}.g3 small{display:block;font-weight:400;font-size:13px}
-#k0{background:light-dark(#b52e27,#a8322b)}#k1{background:var(--mid)}#k2{background:var(--ok)}.g3 button{border-color:#ffffff66}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.chips button{background:none;color:#fff;border-color:#ffffff80;font-weight:500}.chips button[aria-pressed=true]{background:var(--card);color:var(--ink)}
-.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
-.opt label{display:block;font-size:15px}select,input{width:100%;border:0;padding:8px 12px;background:var(--card);color:var(--ink);margin-top:4px}
-.n{display:flex;gap:28px;flex-wrap:wrap;margin:4px 0 18px}.n b{display:block;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
-ul{margin:0 0 18px;padding-left:20px}.bar{height:6px;background:#ffffff40;border-radius:3px;margin:4px 0 14px}.bar i{display:block;height:100%;background:#fff;border-radius:3px;width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;overflow-x:clip;padding:calc(10px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.w{max-width:1080px;margin:auto}
+button,select,input{font:700 16px ui-rounded,"SF Pro Rounded",system-ui,sans-serif;min-height:46px;border-radius:14px;color:var(--ink)}
+button{border:0;background:none;cursor:pointer;padding:8px 14px}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.top{display:flex;gap:6px;align-items:center;min-height:52px}.top button{background:var(--soft)}.top span{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(38px,6.4vw,68px);line-height:1;letter-spacing:-.02em;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h2{font-size:24px;font-weight:800;margin:34px 0 14px}p{margin:0 0 16px;max-width:60ch}
+.cta{background:var(--cta);color:var(--cti);font-size:20px;font-weight:800;min-height:62px;padding:12px 30px;border-radius:20px;transition:transform .15s}.cta:hover{transform:translateY(-3px)}.cta:active{transform:scale(.97)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:center;padding:18px 0 6px}
+/* éventail de cartes */
+.fan{position:relative;height:300px}.fan i{position:absolute;left:50%;top:26px;width:156px;height:218px;margin-left:-78px;border-radius:20px;border:7px solid #fff;background:var(--c);display:grid;place-items:center;transform-origin:50% 130%;transform:rotate(calc(var(--n)*15deg));box-shadow:0 8px 18px #0003;animation:ev .5s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(var(--k)*50ms)}
+@keyframes ev{from{transform:rotate(0)}}.fan svg{width:84px}
+svg.ic{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;display:block}
+.sem{display:flex;gap:7px;margin-top:22px;font-size:14px;font-weight:700}.sem span{width:38px;text-align:center}.sem i{display:block;height:38px;border-radius:12px;background:var(--soft);margin-bottom:3px}.sem .f i{background:#12a06e}.sem .a i{box-shadow:inset 0 0 0 3px var(--ink)}
+/* paquets */
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:26px 22px}
+.deck{position:relative;padding:0;aspect-ratio:3/3.9;text-align:left;border-radius:22px;color:#fff;transition:transform .18s cubic-bezier(.2,1.3,.4,1)}
+.deck::before,.deck::after{content:"";position:absolute;inset:0;border-radius:22px;background:var(--c);filter:brightness(.72);transform:rotate(5deg) translate(5px,3px);transition:transform .18s}.deck::after{filter:brightness(.86);transform:rotate(2.4deg) translate(2px,1px)}
+.deck:hover{transform:translateY(-8px)}.deck:hover::before{transform:rotate(9deg) translate(9px,2px)}.deck:hover::after{transform:rotate(4.5deg) translate(4px,1px)}
+.deck>span{position:absolute;z-index:1;inset:0;border-radius:22px;border:6px solid #fff;background:var(--c);padding:14px;display:flex;flex-direction:column;overflow:hidden}
+.deck svg{width:62%;margin:auto}.deck b{font-size:20px;line-height:1.1;font-weight:800;overflow-wrap:break-word}.deck small{font-size:14px;font-weight:600}
+.deck em{position:absolute;z-index:2;top:-9px;right:-9px;min-width:42px;padding:4px 10px;border-radius:21px;background:#fff;color:#1c1728;border:3px solid #1c1728;font:800 17px ui-rounded,system-ui;text-align:center}
+.pb{height:8px;border-radius:4px;background:#ffffff4d;margin-top:7px;overflow:hidden}.pb i{display:block;height:100%;background:#fff}
+details{margin-top:34px}summary{font-size:20px;font-weight:800;cursor:pointer;min-height:46px;display:flex;align-items:center;gap:8px}summary::after{content:"▾"}details[open]>summary::after{content:"▴"}summary::-webkit-details-marker{display:none}details>.decks{margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}details .deck b{font-size:16px}
+/* un paquet ouvert */
+.ent{display:flex;gap:26px;align-items:center;margin:14px 0 22px}.ent .deck{width:150px;flex:none;pointer-events:none}.ent h1{font-size:clamp(32px,5vw,54px)}
+.act{display:flex;flex-wrap:wrap;gap:10px}.sec{background:var(--soft);min-height:62px;border-radius:20px;padding:12px 22px}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;text-align:left;background:var(--card);border-radius:18px;padding:14px 18px;border-left:10px solid var(--acc);font-weight:700;align-content:space-between}.ch small{font-weight:600;opacity:.8;font-size:14px}.ch .pb{grid-column:1/-1;background:var(--soft);width:100%}.ch .pb i{background:var(--acc)}.ch:hover{transform:translateX(4px)}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:12px 0}.opt label{font-size:15px;font-weight:700}select,input{width:100%;border:0;padding:8px 14px;background:var(--card);margin-top:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:var(--soft)}.chips button[aria-pressed=true]{background:var(--cta);color:var(--cti)}
+/* la partie */
+#jeu{max-width:640px;margin:auto}.av{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin:2px 0 20px}.av i{display:block;height:100%;width:0;background:var(--acc);border-radius:6px;transition:width .35s}
+.sc{perspective:1500px;margin-bottom:20px;touch-action:pan-y}
+.cd{display:grid;width:100%;padding:0;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.9,.3,1);user-select:none;-webkit-user-select:none}
+.cd.r{transform:rotateY(180deg)}.cd.sg{transition:transform .22s ease-in,opacity .22s;transform:translateX(-120%) rotate(-16deg);opacity:0}.cd.sd{transition:transform .22s ease-in,opacity .22s;transform:translateX(120%) rotate(16deg);opacity:0}.cd.sb{transition:transform .22s ease-in,opacity .22s;transform:translateY(60%) scale(.8);opacity:0}.cd.nt{transition:none}
+.fc{grid-area:1/1;min-height:min(420px,54vh);border-radius:28px;border:9px solid #fff;padding:20px 22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;box-shadow:0 12px 28px #0003}
+.fa{background:var(--acc);color:#fff}.fb{background:#fff;color:#1c1728;border-color:var(--acc);transform:rotateY(180deg)}
+.fc .l{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:700;line-height:1.3}#ico{flex:none}
+.fa h2{margin:auto 0;font-size:clamp(32px,7vw,50px);line-height:1.08;text-align:center;overflow-wrap:break-word;text-wrap:balance;outline:0}
+.fa .l svg{width:44px;flex:none}.fa p{margin:0 auto;font-weight:700}
+.fb h3{margin:12px 0 8px;font-size:22px;line-height:1.2;color:var(--acc);font-weight:800}#rep{font-size:clamp(19px,2.6vw,22px);line-height:1.55;margin:auto 0}#rep .x{overflow-x:auto}#rep .x+.x{margin-top:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g3 button{color:#fff;min-height:80px;padding:8px 6px;line-height:1.2;border-radius:20px;font-size:18px;font-weight:800;transition:transform .12s}.g3 button:hover{transform:translateY(-4px)}.g3 button:active{transform:scale(.95)}.g3 small{display:block;font-weight:600;font-size:13px;margin-top:3px}
+#k0{background:#d62f4b}#k1{background:#b35c00}#k2{background:#0a8f63}
+#ser{height:30px;text-align:center;font-weight:800;margin:14px 0 0}
+#bil{text-align:center;max-width:680px;margin:auto}#bil h1{margin-top:12px}#bil p{margin-inline:auto}#bil .fan{height:270px}
+.sco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}.sco div{border-radius:20px;color:#fff;padding:14px 6px;font-weight:700;font-size:15px;line-height:1.2}.sco b{display:block;font-size:44px;line-height:1;font-weight:800}
+.rat{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.rat li{background:var(--card);border-radius:12px;padding:8px 14px;font-weight:700}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.hero .fan{order:-1;height:225px}.fan i{width:118px;height:164px;margin-left:-59px;top:20px}.fan svg{width:62px}.decks{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.deck b{font-size:18px}.cta{width:100%}.ent{gap:20px}.ent .deck{width:108px}.ent .deck b,.ent .deck small,.ent .deck .pb{display:none}.g3 button{font-size:16px}.g3 small{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body><div class="w">
-<div class="top"><button id="ret" hidden>‹ STMG</button><button id="fin" hidden>Arrêter</button><button id="ann" hidden>Annuler la dernière</button><span id="cpt"></span></div>
-<main id="acc">
-<h1 id="ti">Flashcards</h1><p id="st"></p><div class="n" id="nb"></div>
-<button class="go" id="go">Commencer</button>
-<p style="margin:18px 0 8px;font-weight:600">Matières</p>
-<div class="chips" id="mat" role="group" aria-label="Matières"></div>
-<div class="opt"><label>Chapitre<select id="chap"></select></label><label>Nouvelles cartes par jour<select id="max"><option>10</option><option>20</option><option>30</option><option>50</option></select></label><label>Prochain contrôle<input type="date" id="exa"></label></div>
-<p id="aide">Dis la réponse à voix haute avant de retourner la carte. Une carte sue revient après 1, 3, 7 puis 21 jours, et toujours avant la date du contrôle.</p>
-</main>
-<main id="jeu" hidden><div class="bar"><i id="av"></i></div>
-<article class="bris"><div class="m"><span id="lieu"></span><span id="eta"></span></div><h2 id="q" tabindex="-1"></h2><div id="rep" hidden></div></article>
-<button class="go" id="voir">Voir la réponse</button>
-<div class="g3" id="notes" hidden><button id="k0">✗ Oubliée<small>revient tout à l'heure</small></button><button id="k1">≈ À moitié<small>revient demain</small></button><button id="k2">✓ Je l'avais<small id="ds"></small></button></div>
-<p style="margin-top:14px"><button id="fic" hidden style="background:none;color:#fff;border-color:#ffffff80">Ouvrir la fiche</button></p></main>
-<main id="bil" hidden><h1>C'est fait</h1><div class="n" id="bn"></div><div id="br"></div><button class="go" id="enc">Retour aux matières</button></main>
+<div class="top"><button id="ret" hidden>‹ STMG</button><button id="bk" hidden>‹ Mes paquets</button><button id="ann" hidden>Annuler</button><span id="cpt"></span></div>
+<main id="acc"><div class="hero"><div><h1 id="ti"></h1><p id="st"></p><button class="cta" id="go"></button><div class="sem" id="sem"></div></div><div class="fan" id="fan" aria-hidden="true"></div></div>
+<div id="tout"><h2>Choisis un paquet</h2><div class="decks" id="dk"></div>
+<details><summary>Programme de Première</summary><div class="decks" id="dk1"></div></details>
+<details><summary>Réglages</summary><div class="opt"><label>Nouvelles cartes par jour<select id="max"><option>10</option><option>20</option><option>30</option><option>50</option></select></label><label>Prochain contrôle<input type="date" id="exa"></label></div>
+<p style="font-weight:700;margin:16px 0 8px">Matières mélangées dans la session du jour</p><div class="chips" id="mat"></div>
+<p style="margin-top:16px">Une carte sue revient après 1, 3, 7, 21 puis 45 jours, et toujours avant la date du contrôle.</p></details></div></main>
+<main id="paq" hidden><div class="ent"><div id="pd"></div><div><h1 id="pt"></h1><p id="ps"></p><div class="act"><button class="cta" id="pg"></button></div></div></div><h2>Ou un seul chapitre</h2><div class="chs" id="chs"></div></main>
+<main id="jeu" hidden><div class="av"><i id="av"></i></div>
+<div class="sc"><div class="cd" id="cd"><div class="fc fa" id="fa"><div class="l"><span id="lieu"></span><span id="ico"></span></div><h2 id="q" tabindex="-1"></h2><p>Dis ta réponse, puis touche la carte</p></div>
+<div class="fc fb" id="fb"><div class="l"><span id="lieu2"></span></div><h3 id="q2"></h3><div id="rep"></div></div></div></div>
+<button class="cta" id="voir" style="width:100%">Retourner la carte</button>
+<div class="g3" id="notes" hidden><button id="k0">Oubliée<small>revient tout à l'heure</small></button><button id="k1">À moitié<small>revient demain</small></button><button id="k2">Je l'avais<small id="ds"></small></button></div>
+<p id="ser" aria-live="polite"></p><p style="text-align:center"><button id="fic" hidden style="background:var(--soft)">Ouvrir la fiche</button></p></main>
+<main id="bil" hidden><div class="fan" id="fan2" aria-hidden="true"></div><h1 id="bt"></h1><div class="sco" id="bn"></div><div id="br"></div><button class="cta" id="enc">Retour aux paquets</button></main>
 <div id="dit" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 </div><script>{
-const $=i=>document.getElementById(i),KEY='stmg-cartes',PAS=[1,3,7,21,45];
+const $=i=>document.getElementById(i),KEY='stmg-cartes',PAS=[1,3,7,21,45],MAIN=['management','gf','droit','eco','philo'];
+/* couleur et dessin de chaque matière */
+const D={management:['#3b6cff','<rect x="36" y="10" width="28" height="22" rx="5"/><rect x="8" y="66" width="26" height="22" rx="5"/><rect x="66" y="66" width="26" height="22" rx="5"/><path d="M50 32v17M21 66V49h58v17"/>'],
+gf:['#0a8f63','<path d="M12 88h76M22 88V58M42 88V42M62 88V52"/><circle cx="74" cy="24" r="16"/><path d="M80 18c-7-4-13 0-13 6s6 10 13 6M63 24h11"/>'],
+droit:['#d63a72','<path d="M50 12v74M30 88h40M18 26h64M18 26 6 56h24ZM82 26 70 56h24Z"/><path d="M6 56c2 12 22 12 24 0M70 56c2 12 22 12 24 0"/>'],
+eco:['#d65a00','<path d="M12 12v76h76"/><path d="m24 68 18-20 14 12 28-34M68 24h17v17"/>'],
+philo:['#8250e8','<path d="M36 72c0-10-14-16-14-34a28 28 0 0 1 56 0c0 18-14 24-14 34ZM38 86h24M50 72V48M40 40l10 9 10-9"/>'],
+hg:['#0f7fae','<circle cx="50" cy="50" r="38"/><path d="M12 50h76M50 12c-26 22-26 54 0 76M50 12c26 22 26 54 0 76"/>'],
+emc:['#5a62c9','<path d="M14 48h72v40H14ZM36 48V14h28v34M42 26l6 6 11-12M34 60h32"/>'],
+maths:['#c03bb0','<path d="M8 56h12l12 28L50 14h42M58 44l26 34M84 44 58 78"/>'],
+anglais:['#d9363e','<path d="M10 14h80v52H48L28 86V66H10Z"/><path d="M34 30v22M34 41h14M48 30v22M64 38v14M64 29v1"/>'],
+espagnol:['#a86d00','<circle cx="50" cy="50" r="18"/><path d="M50 10v12M50 78v12M10 50h12M78 50h12M22 22l8 8M70 70l8 8M78 22l-8 8M30 70l-8 8"/>'],
+sdgn:['#2f7f86','<rect x="12" y="18" width="76" height="50" rx="7"/><path d="M34 86h32M50 68v18M28 50l12-12 10 9 20-17"/>']};
+D.mgmt1=D.management;D.droit1=D.droit;D.eco1=D.eco;const def=['#4a5a78','<rect x="20" y="12" width="60" height="76" rx="8"/><path d="M34 34h32M34 50h32M34 66h18"/>'],C1=m=>(D[m]||def)[0],IC=m=>`<svg class="ic" viewBox="0 0 100 100" aria-hidden="true">${(D[m]||def)[1]}</svg>`;
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const auj=()=>iso(new Date()),plus=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return iso(d)};
-const ecart=x=>{const [y,m,j]=x.split('-').map(Number),d=new Date();d.setHours(12,0,0,0);return Math.round((new Date(y,m-1,j,12)-d)/864e5)};
-const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-/* suivi : c[clé]=[étape, date du retour, dernière note]; j[jour]=nouvelles cartes vues ; o=options */
+const auj=()=>iso(new Date()),jour=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d},plus=n=>iso(jour(n));
+const ecart=x=>{const [y,m,j]=x.split('-').map(Number);return Math.round((new Date(y,m-1,j,12)-jour(0))/864e5)};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pl=(n,s,p)=>n+' '+(n>1?p||s+'s':s);
+/* suivi : c[clé]=[étape, date du retour, dernière note]; j[jour]=nouvelles vues ; h[jour]=cartes faites ; o=options */
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||typeof S!=='object'||!S.c)S={c:{},j:{},o:{}};S.j=S.j||{};S.o=Object.assign({m:['droit','eco','management','gf','philo'],max:20,exa:'2027-01-11',chap:''},S.o);
+if(!S||typeof S!=='object'||!S.c)S={c:{},j:{},o:{}};S.j=S.j||{};S.h=S.h||{};S.o=Object.assign({m:[...MAIN],max:20,exa:'2027-01-11'},S.o);
+if(!S.o.v2){S.o.v2=1;S.o.m=[...MAIN]}
 let ok=true;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){ok=false}};
 /* Les cartes viennent des fiches ouvertes derrière : toujours à jour, rien à recopier */
 let C=[],MAT=[];
@@ -68,46 +109,63 @@ s.querySelectorAll('details.fiche').forEach(f=>{const t=f.querySelector('.f-titl
 f.querySelectorAll('.f-body dl > dt').forEach(dt=>{const terme=dt.textContent.replace(/\s+/g,' ').trim(),r=[];let d=dt.nextElementSibling;while(d&&d.tagName==='DD'){const c=d.cloneNode(true);c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.querySelectorAll('a').forEach(a=>a.replaceWith(...a.childNodes));c.querySelectorAll('script,button').forEach(x=>x.remove());if(c.textContent.trim())r.push(c.innerHTML);d=d.nextElementSibling}
 const k=f.id+'|'+terme;if(!terme||!r.length||vus[k])return;vus[k]=1;n++;nf++;C.push({k,q:terme,r:r.map(x=>'<div class="x">'+x+'</div>').join(''),m:s.id,mn:mat.nom,f:f.id,ft:titre,w:dt.classList.contains('seance-revoir'),d:estFait(f.id)})});
 if(nf)mat.f.push([f.id,titre,nf])});if(n)MAT.push(mat)})};
-const choisies=()=>C.filter(c=>S.o.m.includes(c.m)&&(!S.o.chap||c.f===S.o.chap));
-const file=()=>{const t=auj(),l=choisies();const dues=l.filter(c=>S.c[c.k]&&S.c[c.k][1]<=t).sort((a,b)=>S.c[a.k][0]-S.c[b.k][0]||(S.c[a.k][1]<S.c[b.k][1]?-1:1));
-const reste=Math.max(0,S.o.max-(S.j[t]||0));let neuf=l.filter(c=>!S.c[c.k]);const rang=c=>c.w?0:c.d?1:2;
-/* nouvelles : points faibles des séances, puis fiches maîtrisées, puis le reste ; matières mélangées */
-const vu={};neuf=neuf.map(c=>{const g=rang(c)+c.m;vu[g]=(vu[g]||0)+1;return[rang(c),vu[g],c]}).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
-return{dues,neuf:neuf.slice(0,reste),total:l.length,sues:l.filter(c=>S.c[c.k]&&S.c[c.k][0]>=3).length}};
-const vue=x=>{['acc','jeu','bil'].forEach(i=>$(i).hidden=i!==x);$('fin').hidden=x!=='jeu';$('ret').hidden=x==='jeu'||parent===window;if(x!=='jeu'){$('ann').hidden=true;$('cpt').textContent=''}scrollTo(0,0)};
-const accueil=()=>{charge();vue('acc');const F=file(),n=F.dues.length+F.neuf.length;
-if(!C.length){$('st').textContent='Ouvre les flashcards depuis l\'app STMG : les cartes viennent de tes fiches.';$('go').hidden=$('nb').hidden=true;return}
-$('ti').textContent=n?n+(n>1?' cartes':' carte')+' aujourd\'hui':'Rien à revoir aujourd\'hui';
-$('st').textContent=n?'Environ '+Math.max(1,Math.round(n*.5))+' minutes.':S.o.m.length?'Reviens demain, ou augmente le nombre de nouvelles cartes.':'Choisis au moins une matière.';
-$('nb').innerHTML=[[F.dues.length,'à revoir'],[F.neuf.length,F.neuf.length>1?'nouvelles':'nouvelle'],[F.sues+' / '+F.total,'bien sues']].map(x=>'<div><b>'+x[0]+'</b>'+x[1]+'</div>').join('');
-$('mat').innerHTML=MAT.map(m=>`<button data-m="${m.id}" aria-pressed="${S.o.m.includes(m.id)}">${esc(m.nom)}</button>`).join('');
-const L=MAT.filter(m=>S.o.m.includes(m.id));if(S.o.chap&&!L.some(m=>m.f.some(f=>f[0]===S.o.chap))){S.o.chap='';save();return accueil()}
-$('chap').innerHTML='<option value="">Tous les chapitres</option>'+L.map(m=>`<optgroup label="${esc(m.nom)}">${m.f.map(f=>`<option value="${f[0]}">${esc(f[1])} (${f[2]})</option>`).join('')}</optgroup>`).join('');
-$('chap').value=S.o.chap;$('max').value=S.o.max;$('exa').value=S.o.exa||'';$('go').hidden=!n;$('nb').hidden=false};
-/* délai d'une carte sue : 1, 3, 7, 21, 45 jours, ramené à la veille du contrôle */
+/* une sélection : cartes dues, puis nouvelles (points faibles des séances, fiches maîtrisées, le reste ; matières mélangées) */
+const file=(ok,plafond)=>{const t=auj(),l=C.filter(ok);const dues=l.filter(c=>S.c[c.k]&&S.c[c.k][1]<=t).sort((a,b)=>S.c[a.k][0]-S.c[b.k][0]||(S.c[a.k][1]<S.c[b.k][1]?-1:1));
+const vu={},rang=c=>c.w?0:c.d?1:2;const neuf=l.filter(c=>!S.c[c.k]).map(c=>{const g=rang(c)+c.m;vu[g]=(vu[g]||0)+1;return[rang(c),vu[g],c]}).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
+return{dues,neuf:neuf.slice(0,plafond),total:l.length,app:l.filter(c=>S.c[c.k]&&S.c[c.k][0]>=1).length}};
+const reste=()=>Math.max(0,S.o.max-(S.j[auj()]||0));
+let P=null;
+const vue=x=>{['acc','paq','jeu','bil'].forEach(i=>$(i).hidden=i!==x);$('ret').hidden=x!=='acc'||parent===window;$('bk').hidden=x==='acc'||x==='bil';$('bk').textContent=x==='jeu'?'Arrêter':'‹ Mes paquets';if(x!=='jeu'){$('ann').hidden=true;$('cpt').textContent=''}scrollTo(0,0)};
+const eventail=(id,l)=>$(id).innerHTML=l.map((m,i)=>`<i style="--c:${C1(m)};--n:${i-(l.length-1)/2};--k:${i}">${IC(m)}</i>`).join('');
+const deck=m=>{const F=file(c=>c.m===m.id,0),n=F.dues.length;return`<button class="deck" data-d="${m.id}" style="--c:${C1(m.id)}"><span>${IC(m.id)}<b>${esc(m.nom.replace(/^1re · /,''))}</b><small>${F.app} sur ${F.total} apprises</small><div class="pb"><i style="width:${100*F.app/F.total}%"></i></div></span>${n?`<em aria-label="${n} à revoir">${n}</em>`:''}</button>`};
+const accueil=()=>{charge();vue('acc');P=null;if(!C.length){$('ti').textContent='Ouvre-moi depuis l\'app STMG';$('st').textContent='Les cartes viennent de tes fiches.';$('go').hidden=$('tout').hidden=true;return}
+const F=file(c=>S.o.m.includes(c.m),reste()),n=F.dues.length+F.neuf.length,fait=S.h[auj()]||0,L=MAT.filter(m=>S.o.m.includes(m.id));
+$('ti').textContent=n?(fait?'Encore '+pl(n,'carte'):pl(n,'carte')+' à jouer'):fait?'Journée gagnée':'Tout est à jour';
+$('st').textContent=n?`${F.dues.length?F.dues.length+' à revoir, ':''}${pl(F.neuf.length,'nouvelle')}, environ ${Math.max(1,Math.round(n*.5))} minutes. ${L.length>1?'Matières mélangées.':L.length?L[0].nom+'.':''}`:'Tu peux quand même ouvrir un paquet et prendre de l\'avance.';
+$('go').hidden=!n;$('go').textContent=fait?'Continuer':'C\'est parti';eventail('fan',S.o.m.length?S.o.m.slice(0,5):MAIN);
+const lu=(new Date().getDay()+6)%7;$('sem').innerHTML='LMMJVSD'.split('').map((l,i)=>`<span class="${S.h[plus(i-lu)]?'f ':''}${i===lu?'a':''}"><i></i>${l}</span>`).join('');
+const pr=MAT.filter(m=>m.id!=='sdgn'&&!/1$/.test(m.id)),an=MAT.filter(m=>!pr.includes(m));$('dk').innerHTML=pr.map(deck).join('');$('dk1').innerHTML=an.map(deck).join('');
+$('mat').innerHTML=MAT.map(m=>`<button data-m="${m.id}" aria-pressed="${S.o.m.includes(m.id)}">${esc(m.nom)}</button>`).join('');$('max').value=S.o.max;$('exa').value=S.o.exa||''};
+const lot=ok=>{const F=file(ok,1e9),t=Math.max(0,20-F.dues.length);return[...F.dues,...F.neuf.slice(0,Math.max(t,F.dues.length?0:10))]};
+const paquet=id=>{const m=MAT.find(x=>x.id===id);if(!m)return accueil();P=id;vue('paq');document.documentElement.style.setProperty('--acc',C1(id));const F=file(c=>c.m===id,1e9),n=lot(c=>c.m===id).length;
+$('pd').innerHTML=deck(m).replace('<button','<div').replace('</button>','</div>');$('pt').textContent=m.nom;$('ps').textContent=`${F.app} sur ${F.total} apprises. ${F.dues.length?pl(F.dues.length,'carte')+' à revoir aujourd\'hui.':''}`;
+$('pg').hidden=!n;$('pg').textContent='Jouer '+pl(n,'carte');
+$('chs').innerHTML=m.f.map(f=>{const G=file(c=>c.f===f[0],0);return`<button class="ch" data-c="${f[0]}"><span>${esc(f[1])}</span><small>${G.app}/${G.total}</small><div class="pb"><i style="width:${100*G.app/G.total}%"></i></div></button>`}).join('')};
+/* délai d'une carte sue, ramené à la veille du contrôle */
 const delai=e=>{let d=PAS[Math.min(e,PAS.length-1)];if(S.o.exa){const x=ecart(S.o.exa)-1;if(x>=1&&d>x)d=x}return d};
-let Q=[],cur=null,avant=null,T=null;
-const montre=()=>{cur=Q[0];if(!cur)return bilan();const e=S.c[cur.k];$('lieu').textContent=cur.mn+' · '+cur.ft;$('eta').textContent=T.rate[cur.k]?'à refaire':e?'':'nouvelle';$('q').textContent=cur.q;$('rep').hidden=true;$('rep').innerHTML='';$('voir').hidden=false;$('notes').hidden=$('fic').hidden=true;
-$('cpt').textContent=Q.length+(Q.length>1?' restantes':' restante');$('av').style.width=100*T.faites/(T.faites+Q.length)+'%';$('ann').hidden=!avant;$('q').focus({preventScroll:true});scrollTo(0,0)};
-const retourne=()=>{if(!cur||!$('rep').hidden)return;$('rep').innerHTML=cur.r;$('rep').hidden=false;$('voir').hidden=true;$('notes').hidden=$('fic').hidden=false;
+let Q=[],cur=null,avant=null,T=null,occ=false;
+const jouer=l=>{if(!l.length)return;Q=l;T={sues:0,moitie:0,rate:{},faites:0,ser:0,m:[...new Set(l.map(c=>c.m))]};avant=null;occ=false;vue('jeu');montre()};
+const montre=()=>{cur=Q[0];if(!cur)return bilan();document.documentElement.style.setProperty('--acc',C1(cur.m));const e=S.c[cur.k],c=$('cd');c.className='cd nt';void c.offsetWidth;c.classList.remove('nt');
+$('lieu').textContent=$('lieu2').textContent=cur.mn+' · '+cur.ft;$('ico').innerHTML=IC(cur.m);$('q').textContent=$('q2').textContent=cur.q;$('rep').innerHTML='';$('fb').setAttribute('aria-hidden','true');$('voir').hidden=false;$('notes').hidden=$('fic').hidden=true;
+$('cpt').textContent=pl(Q.length,'carte');$('av').style.width=100*T.faites/(T.faites+Q.length)+'%';$('ann').hidden=!avant;$('q').focus({preventScroll:true});scrollTo(0,0)};
+const vu=()=>$('cd').classList.contains('r');
+const retourne=()=>{if(!cur||occ||vu())return;$('rep').innerHTML=cur.r;$('cd').classList.add('r');$('fb').removeAttribute('aria-hidden');$('voir').hidden=true;$('notes').hidden=$('fic').hidden=false;
 const e=S.c[cur.k],j=T.rate[cur.k]?1:delai(e?e[0]:0);$('ds').textContent=j===1?'revient demain':'revient dans '+j+' jours';$('dit').textContent=$('rep').textContent};
-const note=n=>{if(!cur||$('rep').hidden)return;const t=auj(),k=cur.k,e=S.c[k];avant={Q:[...Q],e:e&&[...e],k,j:S.j[t]||0,T:JSON.parse(JSON.stringify(T)),t};
+const note=n=>{if(!cur||occ||!vu())return;const t=auj(),k=cur.k,e=S.c[k];avant={Q:[...Q],e:e&&[...e],k,j:S.j[t]||0,h:S.h[t]||0,T:JSON.parse(JSON.stringify(T)),t};
 if(!e)S.j[t]=(S.j[t]||0)+1;Q.shift();
-if(n===0){S.c[k]=[0,t,0];T.rate[k]=cur.q;Q.splice(Math.min(6,Q.length),0,cur)}
-else{T.faites++;if(T.rate[k]||n===1){S.c[k]=[n===1?0:1,plus(1),n];if(n===1)T.moitie++}else{const s=e?e[0]:0;S.c[k]=[s+1,plus(delai(s)),2];T.sues++}}
-save();montre()};
-const annule=()=>{if(!avant)return;const a=avant;avant=null;if(a.e)S.c[a.k]=a.e;else delete S.c[a.k];S.j[a.t]=a.j;Q=a.Q;T=a.T;save();montre()};
-const bilan=()=>{cur=null;avant=null;const r=Object.values(T.rate),d=plus(1),dem=Object.values(S.c).filter(e=>e[1]<=d).length;vue('bil');
-$('bn').innerHTML=[[T.sues,'sues du premier coup'],[T.moitie,'à moitié'],[r.length,r.length>1?'oubliées':'oubliée']].map(x=>'<div><b>'+x[0]+'</b>'+x[1]+'</div>').join('');
-$('br').innerHTML=(r.length?'<p>À retravailler dans tes fiches :</p><ul>'+r.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<p>Demain : '+(dem?dem+(dem>1?' cartes':' carte')+' à revoir.':'aucune carte à revoir.')+(ok?'':' Attention : le suivi n\'a pas pu être enregistré sur cet appareil.')+'</p>'};
-$('go').onclick=()=>{const F=file();Q=[...F.dues,...F.neuf];if(!Q.length)return;T={sues:0,moitie:0,rate:{},faites:0};avant=null;vue('jeu');montre()};
-$('voir').onclick=retourne;[0,1,2].forEach(n=>$('k'+n).onclick=()=>note(n));$('ann').onclick=annule;$('fin').onclick=()=>T.faites||Object.keys(T.rate).length?bilan():accueil();$('enc').onclick=accueil;
-$('mat').onclick=e=>{const m=e.target.dataset.m;if(!m)return;S.o.m=S.o.m.includes(m)?S.o.m.filter(x=>x!==m):[...S.o.m,m];save();accueil();const b=document.querySelector('[data-m="'+m+'"]');if(b)b.focus()};
-$('chap').onchange=e=>{S.o.chap=e.target.value;save();accueil()};$('max').onchange=e=>{S.o.max=+e.target.value;save();accueil()};$('exa').onchange=e=>{S.o.exa=e.target.value;save()};
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||$('jeu').hidden)return;if((e.key===' '||e.key==='Enter')&&!$('voir').hidden&&(e.target.tagName!=='BUTTON'||e.target===$('voir'))){e.preventDefault();retourne()}else if('123'.includes(e.key)&&!$('notes').hidden)note(+e.key-1)});
+if(n===0){S.c[k]=[0,t,0];T.rate[k]=cur.q;T.ser=0;Q.splice(Math.min(6,Q.length),0,cur)}
+else{T.faites++;S.h[t]=(S.h[t]||0)+1;T.ser=n===2?T.ser+1:0;if(T.rate[k]||n===1){S.c[k]=[n===1?0:1,plus(1),n];if(n===1)T.moitie++}else{const s=e?e[0]:0;S.c[k]=[s+1,plus(delai(s)),2];T.sues++}}
+save();$('ser').textContent=T.ser>=3?T.ser+' d\'affilée !':n===0?'Elle revient dans quelques cartes.':'';
+occ=true;$('cd').classList.add(['sg','sb','sd'][n]);setTimeout(()=>{occ=false;montre()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:210)};
+const annule=()=>{if(!avant||occ)return;const a=avant;avant=null;if(a.e)S.c[a.k]=a.e;else delete S.c[a.k];S.j[a.t]=a.j;S.h[a.t]=a.h;Q=a.Q;T=a.T;$('ser').textContent='';save();montre()};
+const bilan=()=>{cur=null;avant=null;const r=Object.values(T.rate),d=plus(1),dem=Object.values(S.c).filter(e=>e[1]<=d).length,tot=T.sues+T.moitie+r.length;vue('bil');$('ser').textContent='';
+eventail('fan2',T.m.length>2?T.m.slice(0,5):[T.m[0],T.m[0],T.m[1]||T.m[0]]);$('bt').textContent=!r.length&&!T.moitie?'Sans faute !':T.sues>=tot*.7?'Belle session !':'C\'est en train de rentrer';
+$('bn').innerHTML=[[T.sues,T.sues>1?'sues':'sue','#0a8f63'],[T.moitie,'à moitié','#b35c00'],[r.length,r.length>1?'oubliées':'oubliée','#d62f4b']].map(x=>`<div style="background:${x[2]}"><b>${x[0]}</b>${x[1]}</div>`).join('');
+$('br').innerHTML=(r.length?'<p><b>À relire dans tes fiches</b></p><ul class="rat">'+r.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<p>Demain : '+(dem?pl(dem,'carte')+' à revoir.':'rien à revoir.')+(ok?'':' Attention : le suivi n\'a pas pu être enregistré sur cet appareil.')+'</p>'};
+$('go').onclick=()=>{const F=file(c=>S.o.m.includes(c.m),reste());jouer([...F.dues,...F.neuf])};
+$('pg').onclick=()=>jouer(lot(c=>c.m===P));
+$('chs').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const f=b.dataset.c;let l=lot(c=>c.f===f);if(!l.length)l=C.filter(c=>c.f===f);jouer(l)};
+$('dk').onclick=$('dk1').onclick=e=>{const b=e.target.closest('[data-d]');if(b)paquet(b.dataset.d)};
+$('voir').onclick=retourne;[0,1,2].forEach(n=>$('k'+n).onclick=()=>note(n));$('ann').onclick=annule;$('enc').onclick=()=>P?paquet(P):accueil();
+$('bk').onclick=()=>{if($('jeu').hidden)return accueil();if(T.faites||Object.keys(T.rate).length)bilan();else P?paquet(P):accueil()};
+$('mat').onclick=e=>{const m=e.target.dataset.m;if(!m)return;S.o.m=S.o.m.includes(m)?S.o.m.filter(x=>x!==m):[...S.o.m,m];save();const y=scrollY;accueil();scrollTo(0,y);const b=document.querySelector('[data-m="'+m+'"]');if(b)b.focus({preventScroll:true})};
+$('max').onchange=e=>{S.o.max=+e.target.value;save();const y=scrollY;accueil();scrollTo(0,y)};$('exa').onchange=e=>{S.o.exa=e.target.value;save()};
+/* toucher retourne ; une fois la réponse visible, glisser à droite = sue, à gauche = oubliée */
+let gx=null,gy=0;$('cd').onpointerdown=e=>{gx=e.clientX;gy=e.clientY};$('cd').onpointerup=e=>{if(gx===null)return;const dx=e.clientX-gx,dy=e.clientY-gy;gx=null;if(!vu()){if(Math.abs(dy)<20)retourne()}else if(e.pointerType==='touch'&&Math.abs(dx)>80&&Math.abs(dx)>2*Math.abs(dy))note(dx>0?2:0)};$('cd').onpointercancel=()=>gx=null;
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||$('jeu').hidden)return;if((e.key===' '||e.key==='Enter')&&!vu()&&(e.target.tagName!=='BUTTON'||e.target===$('voir'))){e.preventDefault();retourne()}else if('123'.includes(e.key)&&vu())note(+e.key-1)});
 const dire=o=>parent.postMessage(Object.assign({source:'cartes'},o),location.origin);
 $('ret').onclick=()=>dire({type:'fermer'});$('fic').onclick=()=>dire({type:'fiche',id:cur.f});
 if(parent!==window){try{const h=parent.document.documentElement,th=()=>{const t=h.dataset.theme;if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme};th();new MutationObserver(th).observe(h,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
-addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data&&e.data.type==='ouvert'&&$('jeu').hidden&&$('bil').hidden)accueil()})}
+addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&e.data&&e.data.type==='ouvert'&&$('jeu').hidden&&$('bil').hidden)P?(charge(),paquet(P)):accueil()})}
 accueil();
 }</script></body></html>

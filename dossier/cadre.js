@@ -340,7 +340,7 @@
   const st = document.createElement('style');
   st.textContent = '#outils-bande{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.6rem}#outils-bande button{min-height:44px;border-radius:99px;font-weight:600}' +
     '@media(max-width:979px){html:not(.epure) #mode-pomodoro,html:not(.epure) #mode-cartes{display:none}html:not(.epure) #outils-bande{display:grid}}' +
-    '.outil-cadre{position:fixed;inset:0;z-index:92}#pomodoro-cadre{background:#ffd9d0}#cartes-cadre{background:#2f5bd0}.outil-cadre[hidden]{display:block;visibility:hidden;pointer-events:none}' +
+    '.outil-cadre{position:fixed;inset:0;z-index:92}#pomodoro-cadre{background:#ffd9d0}#cartes-cadre{background:#ffd84d}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #cartes-cadre{background:#1c1728}}:root[data-theme="dark"] #cartes-cadre{background:#1c1728}.outil-cadre[hidden]{display:block;visibility:hidden;pointer-events:none}' +
     '.outil-cadre iframe{display:block;width:100%;height:100%;border:0}html.outil-ouvert,html.outil-ouvert body{overflow:hidden}@media print{.outil-cadre,#outils-bande{display:none!important}}';
   document.head.appendChild(st);
   const cadres = {};
