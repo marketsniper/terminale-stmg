@@ -328,49 +328,60 @@
   if (/^#sommet(\/albert)?$/.test(location.hash)) bientot();
 })();
 
-/* ===== Pomodoro : minuteur de révision (dossier/pomodoro/) =====
+/* ===== Outils de révision : Flashcards (dossier/cartes/) et Pomodoro (dossier/pomodoro/) =====
    Même principe que l'espace Albert : tout vit dans dossier/, que le déploiement ne régénère jamais.
-   Onglet #mode-pomodoro sur grand écran ; sur téléphone la barre de modes est pleine, un bouton prend place dessous.
-   Le cadre est masqué, jamais détruit : le minuteur et ses sonneries continuent quand on revient aux fiches. */
+   Onglets #mode-<id> sur grand écran ; sur téléphone la barre de modes est pleine, des boutons prennent place dessous.
+   Un cadre fermé est masqué, jamais détruit : le minuteur et ses sonneries continuent quand on revient aux fiches. */
 (function () {
   'use strict';
   const m = document.getElementById('mode-maths'); if (!m || document.getElementById('mode-pomodoro')) return;
-  const html = document.documentElement;
+  const html = document.documentElement, barre = m.parentNode;
+  const OUTILS = [{ id: 'cartes', nom: 'Cartes', icone: '🃏', titre: 'Flashcards' }, { id: 'pomodoro', nom: 'Pomodoro', icone: '🍅', titre: 'Pomodoro' }];
   const st = document.createElement('style');
-  st.textContent = '#pomo-bande{display:none;width:100%;min-height:44px;margin-top:.6rem;border-radius:99px;font-weight:600}' +
-    '@media(max-width:899px){#mode-pomodoro{display:none}#pomo-bande{display:block}}' +
-    '#pomo-cadre{position:fixed;inset:0;z-index:92;background:#ffd9d0}#pomo-cadre[hidden]{display:block;visibility:hidden;pointer-events:none}' +
-    '#pomo-cadre iframe{display:block;width:100%;height:100%;border:0}html.pomo-ouvert,html.pomo-ouvert body{overflow:hidden}@media print{#pomo-cadre,#pomo-bande{display:none!important}}';
+  st.textContent = '#outils-bande{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.6rem}#outils-bande button{min-height:44px;border-radius:99px;font-weight:600}' +
+    '@media(max-width:979px){#mode-pomodoro,#mode-cartes{display:none}#outils-bande{display:grid}}' +
+    '.outil-cadre{position:fixed;inset:0;z-index:92}#pomodoro-cadre{background:#ffd9d0}#cartes-cadre{background:#2f5bd0}.outil-cadre[hidden]{display:block;visibility:hidden;pointer-events:none}' +
+    '.outil-cadre iframe{display:block;width:100%;height:100%;border:0}html.outil-ouvert,html.outil-ouvert body{overflow:hidden}@media print{.outil-cadre,#outils-bande{display:none!important}}';
   document.head.appendChild(st);
-  let c = null, ouvert = false, focus = null;
-  function ouvrir() {
+  const cadres = {};
+  let ouvert = null, focus = null, apres = '';
+  function ouvrir(o) {
     if (ouvert || html.classList.contains('sommet-ouvert')) return;
+    let c = cadres[o.id];
     if (!c) {
-      c = document.createElement('div'); c.id = 'pomo-cadre'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-label', 'Pomodoro');
-      const f = document.createElement('iframe'); f.title = 'Pomodoro'; f.allow = 'autoplay; clipboard-write'; f.src = './dossier/pomodoro/';
+      c = cadres[o.id] = document.createElement('div'); c.id = o.id + '-cadre'; c.className = 'outil-cadre';
+      c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-label', o.titre);
+      const f = document.createElement('iframe'); f.title = o.titre; f.allow = 'autoplay; clipboard-write'; f.src = './dossier/' + o.id + '/';
       c.appendChild(f); document.body.appendChild(c);
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('./dossier/sw.js').catch(function () { });
-    }
-    ouvert = true; focus = document.activeElement; c.hidden = false;
-    html.classList.add('pomo-ouvert', 'sommet-ouvert');
+    } else c.firstChild.contentWindow.postMessage({ source: 'stmg', type: 'ouvert' }, location.origin);
+    ouvert = c; focus = document.activeElement; c.hidden = false;
+    html.classList.add('outil-ouvert', 'sommet-ouvert');
     const page = document.querySelector('.page'); if (page) page.inert = true;
-    try { history.pushState({ pomo: 1 }, ''); } catch (e) { }
+    try { history.pushState({ outil: 1 }, ''); } catch (e) { }
     c.firstChild.focus();
   }
   function fermer() {
     if (!ouvert) return;
-    ouvert = false; c.hidden = true;
-    html.classList.remove('pomo-ouvert', 'sommet-ouvert');
+    ouvert.hidden = true; ouvert = null;
+    html.classList.remove('outil-ouvert', 'sommet-ouvert');
     const page = document.querySelector('.page'); if (page) page.inert = html.classList.contains('seance-ouverte');
     if (focus && document.contains(focus)) focus.focus({ preventScroll: true });
+    const h = apres; apres = '';
+    if (h) setTimeout(function () { if (location.hash === h) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } } location.hash = h; }, 0);
   }
-  function quitter() { if (history.state && history.state.pomo) history.back(); else fermer(); }
+  function quitter() { if (history.state && history.state.outil) history.back(); else fermer(); }
   window.addEventListener('popstate', fermer);
   window.addEventListener('message', function (e) {
-    if (c && e.origin === location.origin && e.source === c.firstChild.contentWindow && e.data && e.data.source === 'pomodoro' && e.data.type === 'fermer') quitter();
+    if (!ouvert || e.origin !== location.origin || e.source !== ouvert.firstChild.contentWindow || !e.data) return;
+    if (e.data.type === 'fermer') quitter();
+    else if (e.data.type === 'fiche' && /^[a-z0-9-]+$/i.test(e.data.id || '')) { apres = '#' + e.data.id; quitter(); }
   });
-  const barre = m.parentNode;
-  function bouton(id) { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.textContent = '🍅 Pomodoro'; b.addEventListener('click', ouvrir); return b; }
-  const b = bouton('mode-pomodoro'); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false'); barre.appendChild(b);
-  (barre.closest('.mode-row') || barre).insertAdjacentElement('afterend', bouton('pomo-bande'));
+  const bande = document.createElement('div'); bande.id = 'outils-bande';
+  function bouton(o, id) { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.textContent = o.icone + ' ' + (id.indexOf('mode-') ? o.titre : o.nom); b.addEventListener('click', function () { ouvrir(o); }); return b; }
+  OUTILS.forEach(function (o) {
+    const b = bouton(o, 'mode-' + o.id); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false'); barre.appendChild(b);
+    bande.appendChild(bouton(o, 'bande-' + o.id));
+  });
+  (barre.closest('.mode-row') || barre).insertAdjacentElement('afterend', bande);
 })();
