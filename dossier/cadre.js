@@ -327,3 +327,50 @@
   }).observe(document.body, { childList: true, subtree: true });
   if (/^#sommet(\/albert)?$/.test(location.hash)) bientot();
 })();
+
+/* ===== Pomodoro : minuteur de révision (dossier/pomodoro/) =====
+   Même principe que l'espace Albert : tout vit dans dossier/, que le déploiement ne régénère jamais.
+   Onglet #mode-pomodoro sur grand écran ; sur téléphone la barre de modes est pleine, un bouton prend place dessous.
+   Le cadre est masqué, jamais détruit : le minuteur et ses sonneries continuent quand on revient aux fiches. */
+(function () {
+  'use strict';
+  const m = document.getElementById('mode-maths'); if (!m || document.getElementById('mode-pomodoro')) return;
+  const html = document.documentElement;
+  const st = document.createElement('style');
+  st.textContent = '#pomo-bande{display:none;width:100%;min-height:44px;margin-top:.6rem;border-radius:99px;font-weight:600}' +
+    '@media(max-width:899px){#mode-pomodoro{display:none}#pomo-bande{display:block}}' +
+    '#pomo-cadre{position:fixed;inset:0;z-index:92;background:#ffd9d0}#pomo-cadre[hidden]{display:block;visibility:hidden;pointer-events:none}' +
+    '#pomo-cadre iframe{display:block;width:100%;height:100%;border:0}html.pomo-ouvert,html.pomo-ouvert body{overflow:hidden}@media print{#pomo-cadre,#pomo-bande{display:none!important}}';
+  document.head.appendChild(st);
+  let c = null, ouvert = false, focus = null;
+  function ouvrir() {
+    if (ouvert || html.classList.contains('sommet-ouvert')) return;
+    if (!c) {
+      c = document.createElement('div'); c.id = 'pomo-cadre'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-label', 'Pomodoro');
+      const f = document.createElement('iframe'); f.title = 'Pomodoro'; f.allow = 'autoplay; clipboard-write'; f.src = './dossier/pomodoro/';
+      c.appendChild(f); document.body.appendChild(c);
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./dossier/sw.js').catch(function () { });
+    }
+    ouvert = true; focus = document.activeElement; c.hidden = false;
+    html.classList.add('pomo-ouvert', 'sommet-ouvert');
+    const page = document.querySelector('.page'); if (page) page.inert = true;
+    try { history.pushState({ pomo: 1 }, ''); } catch (e) { }
+    c.firstChild.focus();
+  }
+  function fermer() {
+    if (!ouvert) return;
+    ouvert = false; c.hidden = true;
+    html.classList.remove('pomo-ouvert', 'sommet-ouvert');
+    const page = document.querySelector('.page'); if (page) page.inert = html.classList.contains('seance-ouverte');
+    if (focus && document.contains(focus)) focus.focus({ preventScroll: true });
+  }
+  function quitter() { if (history.state && history.state.pomo) history.back(); else fermer(); }
+  window.addEventListener('popstate', fermer);
+  window.addEventListener('message', function (e) {
+    if (c && e.origin === location.origin && e.source === c.firstChild.contentWindow && e.data && e.data.source === 'pomodoro' && e.data.type === 'fermer') quitter();
+  });
+  const barre = m.parentNode;
+  function bouton(id) { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.textContent = '🍅 Pomodoro'; b.addEventListener('click', ouvrir); return b; }
+  const b = bouton('mode-pomodoro'); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false'); barre.appendChild(b);
+  (barre.closest('.mode-row') || barre).insertAdjacentElement('afterend', bouton('pomo-bande'));
+})();
