@@ -4,13 +4,13 @@
    Versions : index.html appelle chaque fichier avec ?v=<VERSION>. La page est servie réseau d'abord ; les fichiers
    versionnés, cache d'abord. Une page neuve demande donc des URL neuves : jamais un mélange de deux versions.
    À chaque livraison : changer VERSION ici ET les ?v= de index.html. */
-const VERSION = '2026-12-28a';
+const VERSION = '2026-12-28b';
 const CACHE = 'dsp-' + VERSION;
 const PREFIX = CACHE.slice(0, CACHE.lastIndexOf('-') + 1);
 const SCOPE = new URL('./', self.location).pathname;
 const VERSIONNES = ['./dossier.css', './calc.js', './formations.js', './jalons.js', './pdf-texte.js', './bulletin-parse.js', './etat.js', './ui.js', './ia.js', './modele.js',
   './vue-tableau.js', './vue-bulletins.js', './vue-import.js', './vue-jury.js', './vue-simulateur.js', './vue-histoire.js', './vue-calendrier.js', './vue-reglages.js', './app.js'];
-const ASSETS = ['./', './index.html', './pomodoro/'].concat(VERSIONNES.map(u => u + '?v=' + VERSION), ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png']);
+const ASSETS = ['./', './index.html', './pomodoro/', './cartes/'].concat(VERSIONNES.map(u => u + '?v=' + VERSION), ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png']);
 const DELAI_RESEAU = 2000;
 
 self.addEventListener('install', e => {
@@ -37,9 +37,9 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
   if (!url.pathname.startsWith(SCOPE)) return;
   const navigation = e.request.mode === 'navigate';
-  const pomodoro = navigation && url.pathname === SCOPE + 'pomodoro/';
-  if (navigation && !pomodoro && url.pathname !== SCOPE && url.pathname !== SCOPE + 'index.html') return;
-  const key = pomodoro ? './pomodoro/' : navigation ? './index.html' : e.request;
+  const outil = navigation && ['pomodoro/', 'cartes/'].find(x => url.pathname === SCOPE + x);
+  if (navigation && !outil && url.pathname !== SCOPE && url.pathname !== SCOPE + 'index.html') return;
+  const key = outil ? './' + outil : navigation ? './index.html' : e.request;
   if (navigation) {
     e.respondWith((async () => {
       const cache = await caches.open(CACHE);
