@@ -340,7 +340,7 @@
   const st = document.createElement('style');
   st.textContent = '#outils-bande{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.6rem}#outils-bande button{min-height:44px;border-radius:99px;font-weight:600}' +
     '@media(max-width:979px){html:not(.epure) #mode-pomodoro,html:not(.epure) #mode-cartes{display:none}html:not(.epure) #outils-bande{display:grid}}' +
-    '.outil-cadre{position:fixed;inset:0;z-index:92}#pomodoro-cadre{background:#ffd9d0}#cartes-cadre{background:#ffd84d}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #cartes-cadre{background:#1c1728}}:root[data-theme="dark"] #cartes-cadre{background:#1c1728}.outil-cadre[hidden]{display:block;visibility:hidden;pointer-events:none}' +
+    '.outil-cadre{position:fixed;inset:0;z-index:92}#pomodoro-cadre{background:#ff9a7a}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #pomodoro-cadre{background:#3a0f12}}:root[data-theme="dark"] #pomodoro-cadre{background:#3a0f12}#cartes-cadre{background:#ffd84d}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #cartes-cadre{background:#1c1728}}:root[data-theme="dark"] #cartes-cadre{background:#1c1728}.outil-cadre[hidden]{display:block;visibility:hidden;pointer-events:none}' +
     '.outil-cadre iframe{display:block;width:100%;height:100%;border:0}html.outil-ouvert,html.outil-ouvert body{overflow:hidden}@media print{.outil-cadre,#outils-bande{display:none!important}}';
   document.head.appendChild(st);
   const cadres = {};
@@ -377,6 +377,14 @@
     if (e.data.type === 'fermer') quitter();
     else if (e.data.type === 'fiche' && /^[a-z0-9-]+$/i.test(e.data.id || '')) { apres = '#' + e.data.id; quitter(); }
   });
+  /* DATA est un const du script de l'app, invisible depuis un cadre : on passe aux cartes les vrai/faux expliqués */
+  window.__stmgVraiFaux = function () {
+    try {
+      return [].concat.apply([], DATA.map(function (x) { return x.questions; })).filter(function (q) {
+        return q.type === 'vf' && !q.vars && q.explication;
+      }).map(function (q) { return { id: q.id, f: q.chap, q: q.q, v: q.bonne === true, r: q.explication }; });
+    } catch (e) { return []; }
+  };
   const bande = document.createElement('div'); bande.id = 'outils-bande';
   function bouton(o, id) { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.textContent = o.icone + ' ' + (id.indexOf('mode-') ? o.titre : o.nom); b.addEventListener('click', function () { ouvrir(o); }); return b; }
   OUTILS.forEach(function (o) {
