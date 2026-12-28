@@ -60,12 +60,12 @@ details{margin-top:34px}summary{font-size:20px;font-weight:800;cursor:pointer;mi
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body><div class="w">
 <div class="top"><button id="ret" hidden>‹ STMG</button><button id="bk" hidden>‹ Mes paquets</button><button id="ann" hidden>Annuler</button><span id="cpt"></span></div>
-<main id="acc"><div class="hero"><div><h1 id="ti"></h1><p id="st"></p><button class="cta" id="go"></button><div class="sem" id="sem"></div></div><div class="fan" id="fan" aria-hidden="true"></div></div>
+<main id="acc"><div class="hero"><div><h1 id="ti"></h1><p id="st"></p><button class="cta" id="go"></button><div class="sem" id="sem"></div><p id="sj" style="margin:12px 0 0;font-size:15px;font-weight:700"></p></div><div class="fan" id="fan" aria-hidden="true"></div></div>
 <div id="tout"><h2>Choisis un paquet</h2><div class="decks" id="dk"></div>
 <details><summary>Programme de Première</summary><div class="decks" id="dk1"></div></details>
 <details><summary>Réglages</summary><div class="opt"><label>Nouvelles cartes par jour<select id="max"><option>10</option><option>20</option><option>30</option><option>50</option></select></label><label>Prochain contrôle<input type="date" id="exa"></label></div>
 <p style="font-weight:700;margin:16px 0 8px">Matières mélangées dans la session du jour</p><div class="chips" id="mat"></div>
-<p style="margin-top:16px">Une carte sue revient après 1, 3, 7, 21 puis 45 jours, et toujours avant la date du contrôle.</p></details></div></main>
+<p style="margin-top:16px">Une carte neuve se réussit deux fois le premier jour. Ensuite, elle revient après 1, 3, 7, 21 puis 45 jours, et toujours avant la date du contrôle.</p></details></div></main>
 <main id="paq" hidden><div class="ent"><div id="pd"></div><div><h1 id="pt"></h1><p id="ps"></p><div class="act"><button class="cta" id="pg"></button></div></div></div><h2>Ou un seul chapitre</h2><div class="chs" id="chs"></div></main>
 <main id="jeu" hidden><div class="av"><i id="av"></i></div>
 <div class="sc"><div class="cd" id="cd"><div class="fc fa" id="fa"><div class="l"><span id="lieu"></span><span id="ico"></span></div><h2 id="q" tabindex="-1"></h2><p>Dis ta réponse, puis touche la carte</p></div>
@@ -118,11 +118,14 @@ let P=null;
 const vue=x=>{['acc','paq','jeu','bil'].forEach(i=>$(i).hidden=i!==x);$('ret').hidden=x!=='acc'||parent===window;$('bk').hidden=x==='acc'||x==='bil';$('bk').textContent=x==='jeu'?'Arrêter':'‹ Mes paquets';if(x!=='jeu'){$('ann').hidden=true;$('cpt').textContent=''}scrollTo(0,0)};
 const eventail=(id,l)=>$(id).innerHTML=l.map((m,i)=>`<i style="--c:${C1(m)};--n:${i-(l.length-1)/2};--k:${i}">${IC(m)}</i>`).join('');
 const deck=m=>{const F=file(c=>c.m===m.id,0),n=F.dues.length;return`<button class="deck" data-d="${m.id}" style="--c:${C1(m.id)}"><span>${IC(m.id)}<b>${esc(m.nom.replace(/^1re · /,''))}</b><small>${F.app} sur ${F.total} apprises</small><div class="pb"><i style="width:${100*F.app/F.total}%"></i></div></span>${n?`<em aria-label="${n} à revoir">${n}</em>`:''}</button>`};
+/* série de jours : un jour manqué est pardonné s'il est seul et qu'aucun autre ne tombe dans les 7 jours suivants */
+const serie=()=>{let n=0,rate=-99;for(let i=S.h[auj()]?0:1;i<400;i++){if(S.h[plus(-i)]){n++;continue}if(i-rate<7||!S.h[plus(-i-1)])break;rate=i}return n};
 const accueil=()=>{charge();vue('acc');P=null;if(!C.length){$('ti').textContent='Ouvre-moi depuis l\'app STMG';$('st').textContent='Les cartes viennent de tes fiches.';$('go').hidden=$('tout').hidden=true;return}
 const F=file(c=>S.o.m.includes(c.m),reste()),n=F.dues.length+F.neuf.length,fait=S.h[auj()]||0,L=MAT.filter(m=>S.o.m.includes(m.id));
 $('ti').textContent=n?(fait?'Encore '+pl(n,'carte'):pl(n,'carte')+' à jouer'):fait?'Journée gagnée':'Tout est à jour';
-$('st').textContent=n?`${F.dues.length?F.dues.length+' à revoir, ':''}${pl(F.neuf.length,'nouvelle')}, environ ${Math.max(1,Math.round(n*.5))} minutes. ${L.length>1?'Matières mélangées.':L.length?L[0].nom+'.':''}`:'Tu peux quand même ouvrir un paquet et prendre de l\'avance.';
+$('st').textContent=n?`${F.dues.length?F.dues.length+' à revoir, ':''}${pl(F.neuf.length,'nouvelle')}, environ ${Math.max(1,Math.round(F.dues.length*.3+F.neuf.length*.7))} minutes. ${L.length>1?'Matières mélangées.':L.length?L[0].nom+'.':''}`:'Tu peux quand même ouvrir un paquet et prendre de l\'avance.';
 $('go').hidden=!n;$('go').textContent=fait?'Continuer':'C\'est parti';eventail('fan',S.o.m.length?S.o.m.slice(0,5):MAIN);
+const n1=serie();$('sj').textContent=n1?'Série : '+pl(n1,'jour')+'. Un jour manqué par semaine ne la casse pas.':'Une session par jour lance ta série.';
 const lu=(new Date().getDay()+6)%7;$('sem').innerHTML='LMMJVSD'.split('').map((l,i)=>`<span class="${S.h[plus(i-lu)]?'f ':''}${i===lu?'a':''}"><i></i>${l}</span>`).join('');
 const pr=MAT.filter(m=>m.id!=='sdgn'&&!/1$/.test(m.id)),an=MAT.filter(m=>!pr.includes(m));$('dk').innerHTML=pr.map(deck).join('');$('dk1').innerHTML=an.map(deck).join('');
 $('mat').innerHTML=MAT.map(m=>`<button data-m="${m.id}" aria-pressed="${S.o.m.includes(m.id)}">${esc(m.nom)}</button>`).join('');$('max').value=S.o.max;$('exa').value=S.o.exa||''};
@@ -134,18 +137,20 @@ $('chs').innerHTML=m.f.map(f=>{const G=file(c=>c.f===f[0],0);return`<button clas
 /* délai d'une carte sue, ramené à la veille du contrôle */
 const delai=e=>{let d=PAS[Math.min(e,PAS.length-1)];if(S.o.exa){const x=ecart(S.o.exa)-1;if(x>=1&&d>x)d=x}return d};
 let Q=[],cur=null,avant=null,T=null,occ=false;
-const jouer=l=>{if(!l.length)return;Q=l;T={sues:0,moitie:0,rate:{},faites:0,ser:0,m:[...new Set(l.map(c=>c.m))]};avant=null;occ=false;vue('jeu');montre()};
+const jouer=l=>{if(!l.length)return;Q=l;T={sues:0,moitie:0,rate:{},neuf:{},faites:0,ser:0,m:[...new Set(l.map(c=>c.m))]};avant=null;occ=false;vue('jeu');montre()};
 const montre=()=>{cur=Q[0];if(!cur)return bilan();document.documentElement.style.setProperty('--acc',C1(cur.m));const e=S.c[cur.k],c=$('cd');c.className='cd nt';void c.offsetWidth;c.classList.remove('nt');
 $('lieu').textContent=$('lieu2').textContent=cur.mn+' · '+cur.ft;$('ico').innerHTML=IC(cur.m);$('q').textContent=$('q2').textContent=cur.q;$('rep').innerHTML='';$('fb').setAttribute('aria-hidden','true');$('voir').hidden=false;$('notes').hidden=$('fic').hidden=true;
 $('cpt').textContent=pl(Q.length,'carte');$('av').style.width=100*T.faites/(T.faites+Q.length)+'%';$('ann').hidden=!avant;$('q').focus({preventScroll:true});scrollTo(0,0)};
 const vu=()=>$('cd').classList.contains('r');
 const retourne=()=>{if(!cur||occ||vu())return;$('rep').innerHTML=cur.r;$('cd').classList.add('r');$('fb').removeAttribute('aria-hidden');$('voir').hidden=true;$('notes').hidden=$('fic').hidden=false;
-const e=S.c[cur.k],j=T.rate[cur.k]?1:delai(e?e[0]:0);$('ds').textContent=j===1?'revient demain':'revient dans '+j+' jours';$('dit').textContent=$('rep').textContent};
+const e=S.c[cur.k],j=T.rate[cur.k]?1:delai(e?e[0]:0);$('ds').textContent=!e?'encore une fois':j===1?'revient demain':'revient dans '+j+' jours';$('dit').textContent=$('rep').textContent};
 const note=n=>{if(!cur||occ||!vu())return;const t=auj(),k=cur.k,e=S.c[k];avant={Q:[...Q],e:e&&[...e],k,j:S.j[t]||0,h:S.h[t]||0,T:JSON.parse(JSON.stringify(T)),t};
 if(!e)S.j[t]=(S.j[t]||0)+1;Q.shift();
 if(n===0){S.c[k]=[0,t,0];T.rate[k]=cur.q;T.ser=0;Q.splice(Math.min(6,Q.length),0,cur)}
+/* carte neuve : il faut la retrouver deux fois dans la session avant qu'elle parte à demain */
+else if(!e&&n===2){S.c[k]=[0,t,2];T.neuf[k]=1;T.ser++;Q.splice(Math.min(8,Q.length),0,cur)}
 else{T.faites++;S.h[t]=(S.h[t]||0)+1;T.ser=n===2?T.ser+1:0;if(T.rate[k]||n===1){S.c[k]=[n===1?0:1,plus(1),n];if(n===1)T.moitie++}else{const s=e?e[0]:0;S.c[k]=[s+1,plus(delai(s)),2];T.sues++}}
-save();$('ser').textContent=T.ser>=3?T.ser+' d\'affilée !':n===0?'Elle revient dans quelques cartes.':'';
+save();$('ser').textContent=T.ser>=3?T.ser+' d\'affilée !':n===0?'Elle revient dans quelques cartes.':T.neuf[k]===1&&!e?'Bien. On vérifie encore une fois tout à l\'heure.':'';
 occ=true;$('cd').classList.add(['sg','sb','sd'][n]);setTimeout(()=>{occ=false;montre()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:210)};
 const annule=()=>{if(!avant||occ)return;const a=avant;avant=null;if(a.e)S.c[a.k]=a.e;else delete S.c[a.k];S.j[a.t]=a.j;S.h[a.t]=a.h;Q=a.Q;T=a.T;$('ser').textContent='';save();montre()};
 const bilan=()=>{cur=null;avant=null;const r=Object.values(T.rate),d=plus(1),dem=Object.values(S.c).filter(e=>e[1]<=d).length,tot=T.sues+T.moitie+r.length;vue('bil');$('ser').textContent='';
