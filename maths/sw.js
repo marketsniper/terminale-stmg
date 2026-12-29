@@ -2,7 +2,7 @@
    Hors-ligne complet, mise à jour annoncée (jamais de skipWaiting silencieux). */
 'use strict';
 
-const CACHE = 'mzs-61bd231c1a';
+const CACHE = 'mzs-5f215ef0e0';
 /* Plusieurs apps vivent sur le même domaine (l'app STMG à la racine, celle-ci dans /maths/).
    Chacune ne nettoie QUE ses caches (même préfixe) et ne sert QUE son dossier. */
 const PREFIXE = 'mzs-';
@@ -18,7 +18,9 @@ const ASSETS = [
   './vues/accueil.js', './vues/programme.js', './vues/seance.js', './vues/calcul-mental.js',
   './vues/test.js', './vues/erreurs.js', './vues/coach.js', './vues/micro-ds.js',
   './vues/epreuve.js', './vues/papier.js', './vues/reglages.js', './vues/onboarding.js',
-  './vues/albert.js', './vues/albert-test.js', './vues/albert-oral.js', './albert/albert-donnees.js',
+  './vues/albert.js', './vues/albert-test.js', './vues/albert-oral.js', './vues/albert-off.js', './albert/albert-donnees.js',
+  './albert/albert-off.js', './albert/albert-off-nombres.js', './albert/albert-off-taux.js', './albert/albert-off-algebre.js', './albert/albert-off-denombrement.js',
+  './albert/albert-off-proba.js', './albert/albert-off-probatest.js', './albert/albert-off-geometrie.js', './albert/albert-off-logique.js',
   './vues/logique.js',
   './app.js', './techniques.js', './assistant.js',
   './papier/papier-a.js', './papier/papier-b.js', './papier/papier-c.js', './papier/papier-d.js',

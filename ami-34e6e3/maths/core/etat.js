@@ -37,7 +37,8 @@ function defState(){ return {
   compteurs: { reparees: 0 },
   bilans: {},                             // 'AAAA-Www' : bilan hebdomadaire
   cdj: {},                                // 'AAAA-MM-JJ' : calcul du jour, 400 maximum
-  albert: { v: 1, dateCible: '', tests: [], enCours: null, entretiens: [], bt: {}, checklist: {}, notes: {} },  // module Objectif Albert
+  albert: { v: 1, dateCible: '', tests: [], enCours: null, entretiens: [], bt: {}, checklist: {}, notes: {},  // module Objectif Albert
+    off: { cours: { e: null, t: null, x: null }, der: null, hist: [], types: {} } },  // tests de l'école (vues/albert-off.js)
   logique: { v: 1, niv: {}, jours: {} }    // entraînement Logique : niveau par bloc (1 à 5), et par jour 'AAAA-MM-JJ' : {bloc : {n, ok, ms}}
 }; }
 
@@ -74,6 +75,7 @@ function _etatPurger(){
   if (A && typeof A === 'object'){
     if (Array.isArray(A.tests) && A.tests.length > 40) A.tests = A.tests.slice(-40);
     if (Array.isArray(A.entretiens) && A.entretiens.length > 30) A.entretiens = A.entretiens.slice(-30);
+    if (A.off && Array.isArray(A.off.hist) && A.off.hist.length > 40) A.off.hist = A.off.hist.slice(-40);
     /* Raisonnements « jury-<id du test>-n » d'un test sorti de l'historique : orphelins, ils ne partent plus au Gist. */
     if (Array.isArray(A.tests) && A.notes && typeof A.notes === 'object'){
       const ids = new Set(A.tests.map(t => t && t.id));
@@ -203,6 +205,25 @@ function _etatAlbert(){
       if (E.courant !== undefined && E.courant !== null && (typeof E.courant !== 'object' || Array.isArray(E.courant))) E.courant = null;
     }
   }
+  _etatAlbertOff(A, D.off);
+}
+/* Tests de l'école : un parcours illisible est écarté (ses questions sont retirées au hasard à graine, il ne se répare pas). */
+function _etatAlbertOff(A, D){
+  const obj = x => !!x && typeof x === 'object' && !Array.isArray(x), nombre = x => typeof x === 'number' && isFinite(x), RES = ['s', 'a', 'r'];
+  if (!obj(A.off)) A.off = D;
+  const F = A.off;
+  const parcours = (p, m) => {
+    if (!obj(p) || (m ? p.m !== m : ['e', 't', 'x'].indexOf(p.m) < 0) || typeof p.nom !== 'string' || !Array.isArray(p.rep) || !['g', 's', 'deb', 'fin'].every(k => nombre(p[k]))) return null;
+    if (p.m === 'x' && !(Array.isArray(p.ns) && p.ns.length && p.ns.every(nombre))) return null;
+    p.rep = p.rep.map(r => obj(r) && typeof r.d === 'string' ? (RES.indexOf(r.r) >= 0 ? {d: r.d, r: r.r} : {d: r.d}) : null);
+    return p;
+  };
+  const cours = obj(F.cours) ? F.cours : {}, types = obj(F.types) ? F.types : {};
+  F.cours = {e: parcours(cours.e, 'e'), t: parcours(cours.t, 't'), x: parcours(cours.x, 'x')};
+  F.der = parcours(F.der);
+  F.hist = (Array.isArray(F.hist) ? F.hist : []).filter(h => obj(h) && typeof h.nom === 'string' && ['d', 'n', 's'].every(k => nombre(h[k])));
+  F.types = {};
+  Object.keys(types).forEach(n => { if (/^\d+$/.test(n) && RES.indexOf(types[n]) >= 0) F.types[n] = types[n]; });
 }
 
 /* ---------- migration v1 vers v2 ----------
@@ -535,7 +556,7 @@ function etatPoids(e){
     p += 5 * ((e.tests || []).length + (e.epreuves || []).length + Object.keys(e.papier || {}).length);
     p += Object.keys(e.jalons || {}).length + Object.keys(e.succes || {}).length + ((e.compteurs && e.compteurs.reparees) || 0);
     const A = (e.albert && typeof e.albert === 'object') ? e.albert : {};
-    p += 5 * ((Array.isArray(A.tests) ? A.tests.length : 0) + (Array.isArray(A.entretiens) ? A.entretiens.length : 0));
+    p += 5 * ((Array.isArray(A.tests) ? A.tests.length : 0) + (Array.isArray(A.entretiens) ? A.entretiens.length : 0) + (A.off && Array.isArray(A.off.hist) ? A.off.hist.length : 0));
     const L = (e.logique && typeof e.logique === 'object') ? e.logique : {};
     Object.values(L.jours || {}).forEach(J => { Object.values(J || {}).forEach(x => { if (x) p += Number(x.n) || 0; }); });
   } catch(x){}

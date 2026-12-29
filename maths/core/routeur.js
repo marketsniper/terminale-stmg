@@ -36,6 +36,8 @@ const VUES = {
   albertLecon:     'vAlbertLecon',
   albertTest:      'vAlbertTest',
   albertRun:       'runAlbertTest',
+  albertOff:       'vAlbertOff',
+  albertOffRun:    'runAlbertOff',
   albertOral:      'vAlbertOral',
   albertEntretien: 'runAlbertEntretien',
   logique:         'vLogique',
@@ -48,12 +50,12 @@ const _rtParent = {
   cm:'accueil', seance:'accueil', micro:'accueil',
   test:'coach', ds:'coach', epreuve:'coach', epreuveRun:'coach', methode:'coach', regles:'coach',
   reglages:null, bilan:null, onboarding:null,
-  albert:'coach', albertLecon:'coach', albertTest:'coach', albertRun:'coach', albertOral:'coach', albertEntretien:'coach',
+  albert:'coach', albertLecon:'coach', albertTest:'coach', albertRun:'coach', albertOff:'coach', albertOffRun:'coach', albertOral:'coach', albertEntretien:'coach',
   logique:'coach', logiqueRun:'coach'
 };
 
 /* Routes qu'un rechargement ne doit jamais restaurer (un parcours ne reprend pas à froid). */
-const _rtVolatiles = ['seance', 'epreuveRun', 'bilan', 'onboarding', 'ds', 'micro', 'albertRun', 'albertEntretien', 'logiqueRun'];
+const _rtVolatiles = ['seance', 'epreuveRun', 'bilan', 'onboarding', 'ds', 'micro', 'albertRun', 'albertOffRun', 'albertEntretien', 'logiqueRun'];
 
 /* Parcours qui démarrent dès leur rendu : l'historique (retour, avance) ne les relance jamais,
    il rend leur écran de départ. Les autres vues reçoivent params.retour et décident
@@ -64,7 +66,7 @@ const _rtRetour = {seance: 'accueil', micro: 'accueil', albertEntretien: 'albert
 const _rtSortie = {seance: 'la séance', micro: 'les 5 minutes', cm: 'le sprint', test: 'le test', ds: 'le DS',
                    epreuveRun: 'l\'épreuve', erreurs: 'le cahier', accueil: 'le rappel', papierEx: 'l\'exercice',
                    bilan: 'le bilan', onboarding: 'le bilan',
-                   albertRun: 'le test blanc', albertEntretien: 'l\'entretien blanc',
+                   albertRun: 'le test blanc', albertOffRun: 'le test blanc', albertEntretien: 'l\'entretien blanc',
                    logiqueRun: 'le bloc'};
 
 /* État de la vue courante : une vue pose sa garde et son drapeau « parcours en cours ».
@@ -113,6 +115,7 @@ async function nav(v, params){
       titre: 'Quitter ' + (_rtSortie[vc.v] || 'la série') + ' ?',
       texte: vc.v === 'albertEntretien' ? 'L\'entretien ne sera pas évalué : rien n\'est enregistré.'
            : vc.v === 'logiqueRun' ? 'Le bloc s\'arrête ici : tes réponses et le temps passé sont gardés.'
+           : vc.v === 'albertOffRun' ? 'Le chrono continue de tourner. Tu pourras reprendre ton test tant qu\'il reste du temps.'
            : copie ? 'Ta copie ne sera pas corrigée : aucune réponse n\'est comptée.'
                    : 'Ton étape en cours est perdue, les réponses déjà données sont gardées.',
       boutons: [{label: 'Rester'}, {label: 'Quitter', style: 'danger'}]

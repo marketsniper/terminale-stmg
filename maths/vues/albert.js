@@ -316,7 +316,10 @@ function vAlbert(){
     (autres.length ? '<details class="alb-plus"><summary>Toutes les infos (' + fv(autres.length) + ' de plus)</summary>' + autres.map(_albFaitHtml).join('') + '</details>' : '') +
     '</section>' : '';
 
-  cible.innerHTML = '<div class="view view-albert">' + tete + blocSuite + blocPlan + blocPrep + blocRappels + blocPiste + blocOral +
+  /* 11. les tests d'entraînement de l'école (vues/albert-off.js) */
+  const blocOff = typeof window.albertOffCarte === 'function' ? window.albertOffCarte() : '';
+
+  cible.innerHTML = '<div class="view view-albert">' + tete + blocOff + blocSuite + blocPlan + blocPrep + blocRappels + blocPiste + blocOral +
     blocDossier + blocCal + blocInfos + '</div>';
   window.albertTypo(cible);
   /* Test en cours : le temps restant défile chaque seconde ; à zéro, le hub se redessine (test archivé). */
@@ -334,6 +337,7 @@ function vAlbert(){
   const clic = (sel, fn) => z.querySelectorAll(sel).forEach(b => b.addEventListener('click', ev => { try { snd.click(); } catch(x){} fn(b, ev); }));
   clic('#alb-test', () => nav(enCours ? 'albertRun' : 'albertTest', enCours ? {reprise: true} : {}));
   clic('#alb-oral', () => nav('albertOral'));
+  clic('#alb-off', () => nav('albertOff'));
   clic('[data-alb-lecon]', b => nav('albertLecon', {id: b.dataset.albLecon}));
   clic('[data-alb-rappel]', b => _albRappel(b.dataset.albRappel));
   clic('#alb-suite', () => {

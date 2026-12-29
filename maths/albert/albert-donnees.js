@@ -13,6 +13,8 @@
 const VU = '2026-10-20';
 /* Webinaire de candidature suivi en direct le 28 octobre 2026 (diaporama relevé sur captures d'écran). */
 const VU2 = '2026-10-28';
+/* Page d'entraînement de l'école et e-mails des admissions, relus le 29 décembre 2026. */
+const VU3 = '2026-12-29';
 /* Espace fine insécable pour les milliers (comme fv() dans core/base.js, chargé après ce fichier). */
 const M = ' ';
 
@@ -33,7 +35,13 @@ window.ALBERT_INFOS = {
     {id: 'flashcards', titre: 'Albert School · fiches du guide de candidature (2026)', url: 'https://www.albertschool.com/fr/guidance-kit/flashcards/', vu: VU},
     {id: 'admissions', titre: 'Réponse écrite du service des admissions d\'Albert School (e-mail du 29 octobre 2026)', url: '', vu: '2026-10-29'},
     {id: 'coaching',   titre: 'Compte rendu d\'un cabinet de coaching pour l\'entretien (avril-mai 2026) : document privé, non officiel', url: '', vu: VU2},
-    {id: 'webinaire',  titre: 'Albert School · webinaire « Kit de candidature Bachelor & International BBA » (diaporama)', url: '', vu: VU2}
+    {id: 'webinaire',  titre: 'Albert School · webinaire « Kit de candidature Bachelor & International BBA » (diaporama)', url: '', vu: VU2},
+    {id: 'entrainement', titre: 'Albert School · page d\'entraînement au test', url: 'https://www.albertschool.com/mock-test/', vu: VU3},
+    {id: 'mail-conseils', titre: 'E-mail de conseils pour le test, service des admissions d\'Albert School (18 octobre 2026)', url: '', vu: VU3},
+    {id: 'mail-kit',   titre: 'E-mail sur le kit de candidature, service des admissions d\'Albert School (28 décembre 2026)', url: '', vu: VU3},
+    {id: 'ukmt',       titre: 'UKMT · Senior Mathematical Challenge (en anglais)', url: 'https://ukmt.org.uk/senior-challenges/senior-mathematical-challenge', vu: VU3},
+    {id: 'kangaroo',   titre: 'Kangourou · questions des années passées (en anglais)', url: 'https://www.matematica.pt/en/useful/kangaroo-questions.php', vu: VU3},
+    {id: 'kangourou',  titre: 'Kangourou des mathématiques (en français)', url: 'https://www.mathkang.org/', vu: VU3}
   ],
 
   /* Faits sur l'école. id stable (référencé par les vues), t : titre court, v : texte,
@@ -48,14 +56,15 @@ window.ALBERT_INFOS = {
      v: 'Le test est mis à jour : il devient plus difficile, et la sélectivité augmente.'},
     {id: 'tentative', t: 'Une seule tentative', src: ['portail', 'faq', 'webinaire'],
      v: 'Le test ne peut être ni mis en pause ni repassé. En cas d\'échec, on recandidate l\'année suivante. Le résultat est partagé avec chaque programme demandé.'},
-    {id: 'format', t: 'Format du test', src: ['portail', 'faq', 'webinaire'],
-     v: '40 minutes, QCM. Les mauvaises réponses ne pénalisent pas ; chaque bonne réponse rend la question suivante plus difficile et mieux notée.'},
+    {id: 'format', t: 'Format du test', src: ['mail-conseils', 'portail', 'faq', 'webinaire'],
+     v: 'QCM de 200 questions en 40 minutes : personne n\'est censé répondre à toutes. Les mauvaises réponses ne pénalisent pas ; chaque bonne réponse rend la question suivante plus difficile et mieux notée.'},
     {id: 'conditions', t: 'Conditions de passage', src: 'portail',
      v: 'Sur ordinateur, stylo et papier à portée de main. Calculatrice, outils d\'IA, recherches et aide d\'une autre personne interdits. Caméra, micro et partage d\'écran demandés. Il faut rester sur la page, et il est impossible de revenir à une question précédente. Arrêt automatique à 40 minutes.'},
     {id: 'langue', t: 'Langue des questions', src: ['portail', 'webinaire'],
      v: 'Les questions s\'affichent en français ou en anglais, selon la langue choisie sur le portail.'},
-    {id: 'moment', t: 'Quand passer le test', src: ['portail', 'webinaire'],
-     v: 'Le test se passe une fois le dossier complet, juste après l\'envoi ou bien plus tard : ne le lance qu\'une fois ta préparation terminée.'},
+    {id: 'moment', t: 'Quand passer le test', src: ['mail-kit', 'portail', 'webinaire'],
+     v: 'Chez toi, le jour que tu choisis, avant ou après le dépôt du dossier (e-mail du 28 décembre 2026). Ne le lance qu\'une fois ta préparation terminée.',
+     aConfirmer: 'L\'espace candidat le place une fois le dossier complet : regarde ce que le tien affiche.'},
     {id: 'verrou', t: 'Documents verrouillés après l\'envoi', src: 'portail',
      v: 'Une fois envoyés, les documents obligatoires ne peuvent plus être ajoutés, modifiés ni supprimés. Les documents facultatifs restent modifiables.'},
     {id: 'pieces', t: 'Pièces du dossier', src: ['kit', 'portail'],
@@ -97,8 +106,8 @@ window.ALBERT_INFOS = {
      v: 'Une page, 300 à 400 mots. 1. Pourquoi toi : ce qui t\'a amené à candidater (le jury évalue une candidature réfléchie, pas opportuniste). 2. Tes expériences : deux ou trois réalisations, chacune avec son résultat (aller au bout, mesurer). 3. Pourquoi Albert : le socle Business, Data & AI, les Business Deep Dives, le campus visé (le sérieux de ta recherche). 4. La suite : ton projet après le Bachelor et ce que tu apporteras à la promotion (la cohérence). Astuce : viens aux événements de l\'école et mentionne-les.'},
     {id: 'avant-entretien', t: 'Avant l\'entretien : quatre cases à cocher', src: 'webinaire',
      v: 'Ta cible : le programme et le campus précis, et connaître le jury. Tes estimations : t\'être entraîné à deux ou trois brainteasers à voix haute. Tes motivations : ce qui te différencie et la valeur que tu apporteras. Ta curiosité : suivre l\'actualité de la data et de l\'IA (entreprises, innovations, enjeux).'},
-    {id: 'guide-test', t: 'S\'entraîner au test', src: 'webinaire',
-     v: 'Entraînement et exemples de questions dans le guide en ligne de l\'école. Trois exemples présentés, sans calculatrice : la moyenne de deux nombres est 4042 et l\'un vaut 1042 (l\'autre vaut 7042) ; probabilité d\'un valet ou d\'un roi dans 52 cartes (2/13) ; trois vendredis d\'un mois tombent un jour pair, quel jour est le 21 (mercredi).'},
+    {id: 'guide-test', t: 'S\'entraîner au test', src: ['entrainement', 'mail-kit', 'webinaire', 'ukmt', 'kangaroo', 'kangourou'],
+     v: 'La page d\'entraînement de l\'école propose 30 questions corrigées une par une, puis un test blanc de 20 questions en 20 minutes. Elle conseille aussi les anciennes épreuves de deux concours, UKMT et Kangourou. Trois exemples montrés au webinaire, sans calculatrice : la moyenne de deux nombres est 4042 et l\'un vaut 1042 (l\'autre vaut 7042) ; probabilité d\'un valet ou d\'un roi dans 52 cartes (2/13) ; trois vendredis d\'un mois tombent un jour pair, quel jour est le 21 (mercredi).'},
     {id: 'stmg-maths', t: 'Profil STMG : les maths décident', src: 'admissions',
      v: 'Pour un profil STMG, les mathématiques sont l\'élément décisif de l\'admission. Il n\'y a pas de barre d\'admissibilité pour passer à l\'entretien : le test puis l\'entretien sont deux étapes successives. Jury composé de membres d\'Albert School et de Mines Paris ; la dernière partie de l\'entretien se déroule en anglais.'},
     {id: 'jury', t: 'Le jury et le rythme de l\'entretien', src: 'coaching',

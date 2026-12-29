@@ -1844,6 +1844,138 @@ html[data-presentation] .head{ top:32px }
 .alo-auto > p{ margin:0 }
 .alo-crit{ padding:var(--s-2) 0; border-bottom:1px solid var(--line) }
 .alo-crit p{ margin:0 0 var(--s-1) }
+/* Tests de l'école (albert/albert-off.js, vues/albert-off.js) : dessins de l'aide.
+   Une seule marque forte, l'or, pour ce qui compte ; le reste au trait. --fond-aide : fond posé sous le dessin. */
+.off-fig,
+.off-tab,
+.off-cases,
+.off-chaine,
+.off-barres,
+.off-jetons{ margin:var(--s-3) 0 0; font-variant-numeric:tabular-nums lining-nums }
+.off-fig{ display:block; width:100%; height:auto }
+.off-fig .f-l{ fill:none; stroke:var(--ink-2); stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round }
+.off-fig .f-l.f-ok{ stroke:var(--accent-line); stroke-width:3 }
+.off-fig .f-l.f-gris{ stroke:var(--muted); stroke-width:1 }
+.off-fig .f-l.f-tirets{ stroke-dasharray:4 5 }
+.off-fig .f-l.f-plein{ fill:color-mix(in srgb, var(--accent) 28%, transparent) }
+.off-fig .f-pt{ fill:var(--ink) }
+.off-fig .f-pt.f-ok{ fill:var(--accent-line) }
+.off-fig .f-t{ font:500 13px var(--font-text); fill:var(--ink) }
+.off-fig .f-t.f-ok{ font-weight:600 }
+.off-fig .f-t.f-gris{ fill:var(--muted) }
+.off-fig .f-p{ paint-order:stroke; stroke:var(--fond-aide, var(--surface-1)); stroke-width:6px; stroke-linejoin:round }
+.off-tab{ overflow-x:auto }
+.off-tab table{ display:table; width:auto; margin:0; border-collapse:collapse; font-size:.9375rem; line-height:1.3 }
+.off-tab :is(th, td){ min-width:2.25rem; padding:var(--s-2) var(--s-3); border:1px solid var(--line-strong); text-align:center; color:var(--ink); background:none }
+.off-tab th{ font-weight:500; color:var(--ink-2) }
+.off-tab .f-ok{ background:color-mix(in srgb, var(--accent) 32%, transparent); color:var(--ink); font-weight:600 }
+.off-tab .f-gris{ color:var(--muted) }
+.off-cases,
+.off-chaine{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2) }
+.off-case{ display:flex; flex-direction:column; align-items:center; gap:var(--s-1) }
+.off-case > b{ display:grid; place-items:center; min-width:44px; min-height:44px; padding:0 var(--s-3); border-radius:var(--r-1); box-shadow:inset 0 0 0 1.5px var(--ink-2); font-weight:600; color:var(--ink) }
+.off-case.f-ok > b{ box-shadow:inset 0 0 0 3px var(--accent-line) }
+.off-case.f-gris > b{ box-shadow:inset 0 0 0 1px var(--line-strong); color:var(--muted) }
+.off-case > small{ min-height:1.2em; font-size:.8125rem; line-height:1.2; color:var(--ink-2) }
+.off-cases > i{ align-self:flex-start; line-height:44px; font-style:normal; color:var(--ink-2) }
+.off-chaine b{ font-weight:600; color:var(--ink) }
+.off-pas{ display:inline-flex; align-items:center; gap:var(--s-2) }
+.off-fl{ position:relative; display:inline-grid; justify-items:center; min-width:52px; padding:0 var(--s-2) 6px }
+.off-fl > small{ font-size:.8125rem; line-height:1.3; color:var(--ink-2) }
+.off-fl::before{ content:""; position:absolute; left:0; right:1px; bottom:3px; border-top:1.5px solid var(--muted) }
+.off-fl::after{ content:""; position:absolute; right:0; bottom:0; width:6px; height:6px; border:solid var(--muted); border-width:1.5px 1.5px 0 0; transform:rotate(45deg) }
+.off-barres{ display:flex; flex-direction:column; gap:var(--s-2); max-width:360px }
+.off-barres > p{ display:flex; flex-direction:column; gap:2px; margin:0 }
+.off-barres small{ font-size:.8125rem; line-height:1.3; color:var(--ink-2) }
+.off-barres p > span{ display:flex; min-height:32px; border-radius:var(--r-1); box-shadow:inset 0 0 0 1.5px var(--ink-2); overflow:hidden }
+.off-barres b{ display:grid; place-items:center; min-width:0; font-size:.875rem; font-weight:500; line-height:1.15; text-align:center; color:var(--ink) }
+.off-barres b + b{ border-left:1.5px solid var(--ink-2) }
+.off-barres b.f-ok{ background:color-mix(in srgb, var(--accent) 40%, transparent); font-weight:600 }
+.off-barres b.f-gris{ color:var(--muted) }
+.off-jetons{ display:flex; flex-wrap:wrap; gap:var(--s-3) var(--s-5) }
+.off-jetons > p{ display:flex; flex-direction:column; gap:var(--s-1); margin:0 }
+.off-jetons p > span{ display:flex; flex-wrap:wrap; gap:6px; max-width:220px }
+.off-jetons small{ font-size:.8125rem; line-height:1.3; color:var(--ink-2) }
+.off-jetons i{ --j:var(--accent); width:18px; height:18px; border-radius:50%; background:var(--j); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 35%, transparent) }
+.off-jetons .j-b{ --j:var(--surface-3) }
+.off-jetons .j-c{ --j:var(--muted) }
+.off-jetons .j-bleu{ --j:#3F74D6 }
+.off-jetons .j-rouge{ --j:#CF4A3E }
+.off-jetons .j-vert{ --j:#2E9465 }
+.off-jetons .j-jaune{ --j:#E9BE4E }
+.off-jetons .j-blanc{ --j:#FFFDF8 }
+.off-jetons .j-noir{ --j:#232B40 }
+.off-jetons i.j-parti{ background:none; box-shadow:none; border:1.5px dashed var(--muted) }
+
+/* Tests de l'école : page, question avec son aide, test blanc, correction (vues/albert-off.js).
+   L'aide est sobre, des lignes et des filets ; seul l'exemple déjà fait est posé sur une feuille. */
+.off-mode{ display:flex; flex-direction:column; gap:var(--s-3) }
+.off-mode > :is(h2, p, .row, button){ margin:0 }
+.off-lien{ color:var(--glacier-text); text-decoration:underline; text-underline-offset:2px }
+.off-serie{ justify-content:space-between }
+.off-theme{ display:grid; grid-template-columns:minmax(0, 13rem) minmax(0, 1fr) auto; align-items:center; gap:var(--s-3); min-height:52px; padding-block:var(--s-3) }
+.off-theme .label{ color:var(--ink) }
+.off-theme .num{ min-width:3.25rem; text-align:right; color:var(--ink-2) }
+
+.off-carte{ display:flex; flex-direction:column }
+.off-question{ display:contents }
+.off-aide{ order:1; margin-bottom:var(--s-4) }
+.off-question > :is(.q-zone, .off-essai, .q-fb){ order:2 }
+.off-question > .off-essai{ margin-top:var(--s-3) }
+.off-txt{ margin:0; white-space:pre-line; line-height:1.55; color:var(--ink); overflow-wrap:anywhere }
+.off-txt > p{ margin:0 }
+.off-txt > p + p{ margin-top:var(--s-2) }
+.off-essai .off-txt b{ color:var(--ko-text) }
+.off-essai > p + p{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2) var(--s-3); margin:var(--s-2) 0 0 }
+.off-pourquoi{ margin:0 0 var(--s-3); color:var(--ink-2) }
+.off-t{ margin:0 0 var(--s-1); font-weight:600; color:var(--ink) }
+.off-carte .explain{ --fond-aide:var(--surface-1) }
+/* Un bouton sans fond s'aligne sur le texte, pas sur son bord invisible. */
+:is(.off-aide, .off-efface) > .btn-ghost{ margin-left:calc(-1 * var(--s-3)) }
+@media (max-width:599.98px){
+  .off-tab table{ font-size:.875rem }                                        /* un tableau tient sans défiler */
+  .off-tab :is(th, td){ min-width:2rem; padding-inline:var(--s-1) }
+  .off-question > .q-fb > .off-suite{ flex-direction:column-reverse; align-items:stretch }
+  .off-question > .q-fb > .off-suite > .btn-primary{ width:100% }
+}
+
+.off-etape{ border-bottom:1px solid var(--line) }
+.off-aide > .off-etape:first-child{ border-top:1px solid var(--line) }
+:is(.off-etape, .off-voir) > summary{ display:flex; align-items:center; gap:var(--s-3); color:var(--ink); list-style:none }
+:is(.off-etape, .off-voir) > summary::-webkit-details-marker{ display:none }
+:is(.off-etape, .off-voir) > summary .ic{ flex:none; margin-left:auto; color:var(--muted); transition:transform 160ms var(--ease-out) }
+:is(.off-etape, .off-voir)[open] > summary .ic{ transform:rotate(90deg) }
+.off-num{ color:var(--muted) }
+.off-corps{ padding-bottom:var(--s-4) }
+.off-etape[data-k="1"] > .off-corps{ --fond-aide:var(--surface-2); margin-bottom:var(--s-4); padding:var(--s-4); border-radius:var(--r-2); background:var(--surface-2) }
+.off-aide > .btn{ margin-top:var(--s-3) }
+.off-aide > .btn:first-child{ margin-top:0 }
+.off-voir > div:not(.off-aide){ padding-bottom:var(--s-3) }
+.err .off-aide{ margin:0 0 var(--s-3) }
+
+/* Test blanc : le choix retenu, la grille des 20 questions, le chrono. */
+.off-carte .opt[aria-pressed="true"]{ background:var(--accent-soft); box-shadow:0 0 0 1.5px var(--accent-line) }
+.off-carte .opt[aria-pressed="true"] .letter{ color:var(--accent-text) }
+.off-efface{ min-height:44px; margin-top:var(--s-2) }
+.off-carte > .off-suite{ justify-content:space-between }
+.off-chrono{ grid-template-columns:1fr auto; min-height:52px; margin-inline:calc(-1 * var(--gutter)); padding-inline:var(--gutter) }
+.off-chrono .num-l{ font-variant-numeric:tabular-nums lining-nums }
+.off-copie{ display:flex; flex-direction:column; gap:var(--s-5) }
+.off-cote{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-3) }
+.off-cote > .q-nav{ width:100%; margin:0 }
+
+@media (min-width:900px){
+  /* L'aide ouverte passe à droite ; la question reste sous les yeux pendant qu'on la lit. */
+  .off-carte[data-aide]{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:var(--s-6); align-items:start; max-width:1080px }
+  .off-carte[data-aide] > .off-question{ display:block }
+  .off-carte[data-aide] > .off-aide{ order:0; margin:0 }
+  .off-copie{ display:grid; grid-template-columns:minmax(0, 640px) 252px; justify-content:center; align-items:start }
+  .off-chrono{ position:static; max-width:calc(640px + 252px + var(--s-5)); width:100%; margin-inline:auto; padding-inline:0; background:none }
+}
+@media (min-width:900px) and (min-height:680px){
+  .off-carte[data-aide]:not([data-state]) > .off-question{ position:sticky; top:calc(var(--head-h) + 40px) }
+}
+
 /* Écran de fin (test, entretien) : la suite respire sous la carte et s'aligne sur sa largeur. */
 .fin-card + .view-albert{ margin-top:var(--s-6) }
 @media (min-width:900px){
