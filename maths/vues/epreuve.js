@@ -7,8 +7,10 @@
 /* ============================================================
    0. Formats de concours
    ============================================================ */
+/* SESAME : épreuve de mathématiques du règlement 2027 (§ 6.2) : 25 questions en 40 minutes, 4 réponses proposées,
+   une seule juste, aucun point retiré. Les durées affichées se lisent ici, jamais en dur dans un texte. */
 const FORMATS = {
-  sesame: {cle: 'sesame', nom: 'SESAME', n: 20, min: 20, neg: 0, choix: 4},
+  sesame: {cle: 'sesame', nom: 'SESAME', n: 25, min: 40, neg: 0, choix: 4},
   acces:  {cle: 'acces',  nom: 'ACCÈS',  n: 20, min: 20, neg: 0.25, choix: 4}
 };
 
@@ -75,7 +77,7 @@ function _epBadges(){
 }
 
 /* Tirage stratifié : 60 % haut du programme, 30 % milieu, 10 % fondations,
-   au plus 3 questions par compétence (PRODUCT-SPEC S8). */
+   au plus 3 questions par compétence (PRODUCT-SPEC S8), 4 si le sujet ne pouvait pas être complet. */
 function _epTirage(pool, n){
   const seaux = [
     {phases: [4, 5, 6, 7], part: .6},
@@ -83,7 +85,8 @@ function _epTirage(pool, n){
     {phases: [1],          part: .1}
   ];
   const vus = {}, sortie = [];
-  const dispo = s => (vus[s.id] || 0) < _epParSkill;
+  const maxi = Math.max(_epParSkill, Math.ceil(n / Math.max(1, pool.length)));
+  const dispo = s => (vus[s.id] || 0) < maxi;
   const prendre = liste => {
     const restants = liste.filter(dispo);
     if (!restants.length) return false;
@@ -105,7 +108,7 @@ function _epTirage(pool, n){
 /* ============================================================
    1. Écran « Prêt ? » (DESIGN-SPEC §7.13)
    ============================================================ */
-function vEpreuve(){
+function vEpreuve(params){
   const pool = _epPool();
   setCtx('outil');
   app().dataset.density = 'lecture';
@@ -121,6 +124,7 @@ function vEpreuve(){
 
   let fmt = 'sesame';
   try { const der = (S.epreuves || []).slice(-1)[0]; if (der && der.fmt === FORMATS.acces.nom) fmt = 'acces'; } catch(e){}
+  if (params && FORMATS[params.fmt]) fmt = params.fmt;      // format choisi dans le Coach
 
   const badges = _epBadges();
   app().innerHTML =
@@ -134,7 +138,7 @@ function vEpreuve(){
           '><span>ACCÈS<b class="num">malus 0,25</b></span></label>' +
       '</div>' +
       '<section class="card card-muted">' +
-        '<h2>20 questions · 20 minutes</h2>' +
+        '<h2 id="ep-format"></h2>' +
         '<p class="small muted">Correction à la fin. Pas d\'indice.</p>' +
         '<div class="lecon" id="ep-regles"></div>' +
       '</section>' +
@@ -152,6 +156,7 @@ function vEpreuve(){
     const F = FORMATS[(c && c.value) || 'sesame'] || FORMATS.sesame;
     const el = $('ep-regles');
     if (el) el.innerHTML = _epRegles(F).map(t => '<p>' + esc(t) + '</p>').join('');
+    if ($('ep-format')) $('ep-format').textContent = F.n + ' questions · ' + F.min + ' minutes';
   };
   document.querySelectorAll('input[name="ep-fmt"]').forEach(r =>
     r.addEventListener('change', () => { snd.click(); majRegles(); }));
@@ -185,7 +190,7 @@ function runEpreuve(params){
   const temps = new Array(N).fill(0);
   const marques = new Array(N).fill(false);
   const limite = F.min * 60000;
-  const jalonsRythme = [5, 10, 15];
+  const jalonsRythme = [.25, .5, .75].map(p => p * F.min);      // en minutes : le quart, la moitié, les trois quarts
   const rythme = [];
 
   const revus = {};                            // questions déjà revisitées en seconde passe
@@ -219,7 +224,7 @@ function runEpreuve(params){
         ic('hourglass', 'ic-48') +
         '<h2>Épreuve ' + esc(F.nom) + '</h2>' +
         '<p class="display-l" id="ep-dec">3</p>' +
-        '<p class="small muted">20 questions, 20 minutes. Pas de retour en arrière.</p>' +
+        '<p class="small muted">' + F.n + ' questions, ' + F.min + ' minutes. Pas de retour en arrière.</p>' +
       '</section></section>';
     const pas = n => {
       const el = $('ep-dec');

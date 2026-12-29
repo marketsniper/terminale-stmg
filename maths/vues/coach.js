@@ -9,6 +9,8 @@
    ============================================================ */
 let _coFmt = 'sesame';            // format d'épreuve choisi dans la section « Épreuves »
 let _coTip = null;                // info-bulle de la heatmap
+/* Durée de l'épreuve choisie, lue dans FORMATS (vues/epreuve.js). */
+function _coEpDuree(){ return (FORMATS[_coFmt] || FORMATS.sesame).min + ' min'; }
 
 const _coMois = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 function _coDate(ts){ const d = new Date(ts); return d.getDate() + ' ' + _coMois[d.getMonth()]; }
@@ -435,7 +437,7 @@ function vCoach(){
       '<label><input type="radio" name="co-fmt" value="acces"' + (_coFmt === 'acces' ? ' checked' : '') + '><span>ACCÈS</span></label>' +
     '</div>' +
     '<button class="btn-primary" type="button" id="co-epreuve"><span>Passer l\'épreuve blanche</span>' +
-      '<span class="meta">20 min</span><span class="ic-wrap">' + ic('arrow-right') + '</span></button>' +
+      '<span class="meta" id="co-ep-duree">' + _coEpDuree() + '</span><span class="ic-wrap">' + ic('arrow-right') + '</span></button>' +
     '<div class="row">' +
       '<button class="btn" type="button" id="co-ds">' + ic('pencil-line') + 'Préparer un DS</button>' +
       '<button class="btn" type="button" id="co-test">' + ic('calendar-check') + 'Test de la semaine</button>' +
@@ -539,7 +541,7 @@ function _coBrancher(){
     toast('Le Prof n\'est pas disponible ici.', {tone: 'info', icon: 'graduation-cap'});
   });
 
-  zone.querySelectorAll('input[name="co-fmt"]').forEach(r => r.addEventListener('change', () => { _coFmt = r.value; }));
+  zone.querySelectorAll('input[name="co-fmt"]').forEach(r => r.addEventListener('change', () => { _coFmt = r.value; el('co-ep-duree').textContent = _coEpDuree(); }));
 
   /* médaillons : retournement */
   zone.querySelectorAll('.medal').forEach(m => m.addEventListener('click', () => {

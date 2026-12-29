@@ -25,7 +25,7 @@ function defState(){ return {
   typErr: {},                             // type d'erreur : compteur
   bilan: null,                            // bilan d'altitude : {ts, q, phase, valides}
   profil: { prenom: '', objectif: 25, onboard: false, onboardLe: 0, bilanFait: false,
-            concours: '2027-04-10', bac: '2027-06-14' },
+            concours: '2027-04-07', bac: '2027-06-14' },
   prefs:  { theme: 'auto', son: 'discret', haptique: true, animations: 'auto',
             indices: true, cmIndices: 'auto', raccourcis: true, prof: true },
   meta:   { versionVue: '', installVue: 0, installRefus: 0, majIgnoree: '',
@@ -130,6 +130,16 @@ function _etatAccueillirAjouts(){
   });
 }
 
+/* ---------- date du concours : correction unique (29/12/2026) ----------
+   L'ancienne date par défaut était fausse et elle est restée dans les progressions déjà enregistrées.
+   Elle est remplacée une seule fois, ce que note S.meta.concours7 : une date choisie ensuite dans les
+   Réglages n'est plus touchée. Sans date par défaut, rien ne change. */
+function _etatDateConcours(defaut){
+  if (S.meta.concours7) return;
+  if (defaut && S.profil.concours === '2027-04-10') S.profil.concours = defaut;
+  S.meta.concours7 = 1;
+}
+
 /* ---------- entraînement Logique : S.logique complété et assaini (idempotent) ----------
    niv : {bloc : palier 1 à 5} ; jours : {'AAAA-MM-JJ' : {bloc : {n, ok, ms}}}, 120 jours au plus.
    Tout est forcé en nombres finis : un état importé ne doit jamais injecter de HTML. */
@@ -214,6 +224,7 @@ function migrer(etat){
   _etatAlbert();
   _etatLogique();
   _etatAccueillirAjouts();
+  _etatDateConcours(D.profil.concours);
 
   if (dejaV2){ S.v = SCHEMA; return S; }
 

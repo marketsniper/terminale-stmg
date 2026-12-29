@@ -48,7 +48,7 @@ const PHASES = {
   7:{nom:'Objectif bac',              camp:'Sommet'}
 };
 /* Replis : les vraies dates vivent dans S.profil.concours / S.profil.bac (M12). */
-const DATE_CONCOURS = new Date(2027, 3, 10);
+const DATE_CONCOURS = new Date(2027, 3, 7);
 const DATE_BAC = new Date(2027, 5, 14);
 const SOMMET = 4810;                            // mètres : le Mont Blanc
 
