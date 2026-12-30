@@ -345,15 +345,19 @@
   document.head.appendChild(st);
   const cadres = {};
   let ouvert = null, focus = null, apres = '';
+  function creer(o) {
+    const c = document.createElement('div'); c.id = o.id + '-cadre'; c.className = 'outil-cadre';
+    c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-label', o.titre);
+    const f = document.createElement('iframe'); f.title = o.titre; f.allow = 'autoplay; clipboard-write'; f.src = './dossier/' + o.id + '/';
+    c.appendChild(f); document.body.appendChild(c);
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./dossier/sw.js').catch(function () { });
+    return c;
+  }
   function ouvrir(o) {
     if (ouvert || html.classList.contains('sommet-ouvert')) return;
     let c = cadres[o.id];
     if (!c) {
-      c = cadres[o.id] = document.createElement('div'); c.id = o.id + '-cadre'; c.className = 'outil-cadre';
-      c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-label', o.titre);
-      const f = document.createElement('iframe'); f.title = o.titre; f.allow = 'autoplay; clipboard-write'; f.src = './dossier/' + o.id + '/';
-      c.appendChild(f); document.body.appendChild(c);
-      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./dossier/sw.js').catch(function () { });
+      c = cadres[o.id] = creer(o);
     } else c.firstChild.contentWindow.postMessage({ source: 'stmg', type: 'ouvert' }, location.origin);
     ouvert = c; focus = document.activeElement; c.hidden = false;
     html.classList.add('outil-ouvert', 'sommet-ouvert');
@@ -370,9 +374,26 @@
     const h = apres; apres = '';
     if (h) setTimeout(function () { if (location.hash === h) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } } location.hash = h; }, 0);
   }
+  /* Le Pomodoro peut aussi s'ouvrir par-dessus une séance, les cartes ou les maths, depuis le coin de l'écran :
+     sans toucher à l'historique ni à ce qui est ouvert dessous, qu'on retrouve tel quel en le refermant. */
+  let dessus = null, focusDessus = null;
+  function ouvrirDessus(o) {
+    if (dessus) return;
+    let c = cadres[o.id]; const neuf = !c;
+    if (neuf) c = cadres[o.id] = creer(o);
+    else c.firstChild.contentWindow.postMessage({ source: 'stmg', type: 'ouvert' }, location.origin);
+    dessus = c; focusDessus = document.activeElement; c.hidden = false; c.classList.add('dessus'); html.classList.add('pomodoro-dessus'); c.firstChild.focus();
+  }
+  function fermerDessus() {
+    if (!dessus) return;
+    dessus.hidden = true; dessus.classList.remove('dessus'); dessus = null; html.classList.remove('pomodoro-dessus');
+    if (focusDessus && document.contains(focusDessus)) focusDessus.focus({ preventScroll: true });
+  }
+  window.addEventListener('popstate', fermerDessus);
   function quitter() { if (history.state && history.state.outil) history.back(); else fermer(); }
   window.addEventListener('popstate', fermer);
   window.addEventListener('message', function (e) {
+    if (dessus && e.origin === location.origin && e.source === dessus.firstChild.contentWindow) { if (e.data && e.data.type === 'fermer') fermerDessus(); return; }
     if (!ouvert || e.origin !== location.origin || e.source !== ouvert.firstChild.contentWindow || !e.data) return;
     if (e.data.type === 'fermer') quitter();
     else if (e.data.type === 'fiche' && /^[a-z0-9-]+$/i.test(e.data.id || '')) { apres = '#' + e.data.id; quitter(); }
@@ -392,6 +413,54 @@
     bande.appendChild(bouton(o, 'bande-' + o.id));
   });
   (barre.closest('.mode-row') || barre).insertAdjacentElement('afterend', bande);
+
+  /* ---- le minuteur dans le coin : discret pendant le travail, il se montre quelques secondes à chaque changement ----
+     Il relit la session enregistrée par le Pomodoro (stmg-pomodoro) et la fait avancer sans jamais l'écrire. */
+  const CLE = 'stmg-pomodoro', coin = document.createElement('button'), txt = document.createElement('span'), jauge = document.createElement('i');
+  coin.type = 'button'; coin.id = 'pomo-coin'; coin.hidden = true; coin.appendChild(txt); coin.appendChild(jauge); document.body.appendChild(coin);
+  const sc = document.createElement('style');
+  sc.textContent = '.outil-cadre.dessus{z-index:1200}' +
+    '#pomo-coin{position:fixed;z-index:1100;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));min-height:0;margin:0;padding:6px 12px 9px;border:0;border-radius:12px;overflow:hidden;background:#5c1d1f;color:#fff3ea;font:700 13px/1.3 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;opacity:.72;transition:opacity .25s,background .4s,font-size .2s}' +
+    '#pomo-coin[hidden],html.pomodoro-dessus #pomo-coin{display:none}#pomo-coin::before{content:"";position:absolute;inset:0}#pomo-coin i{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;background:#ff6a4a}' +
+    '#pomo-coin:hover,#pomo-coin:focus-visible,#pomo-coin[data-k="pause"],#pomo-coin[data-k="fin"]{opacity:1}#pomo-coin:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}' +
+    '#pomo-coin[data-k="pause"]{background:#0a6b48;color:#fff}#pomo-coin[data-k="pause"] i{background:#8fdcab}#pomo-coin[data-k="fin"]{background:#ffd84d;color:#3b2800}#pomo-coin[data-k="fin"] i{background:none}' +
+    '@media(max-width:980px){html.seance-ouverte #pomo-coin,html.cours-ouvert #pomo-coin{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}#pomo-coin.annonce{opacity:1;font-size:18px;padding:12px 18px 14px}@media(prefers-reduced-motion:reduce){#pomo-coin{transition:none}}@media print{#pomo-coin{display:none!important}}';
+  document.head.appendChild(sc);
+  let avant = null, finVue = false, minuteur = 0;
+  function lireSession() {
+    let S; try { S = JSON.parse(localStorage.getItem(CLE)); } catch (e) { }
+    if (!S || !Array.isArray(S.b) || !S.b.length || S.v !== 2 || S.arret) return null;
+    const n = Date.now(), L = S.b; let i = S.i, t = S.t0, fin = 0;
+    while (L[i] && !S.p && n >= t + L[i].d) {
+      const at = t + L[i].d; let j = i + 1;
+      while (L[j] && L[j].k === 'w' && L[j].d - (L[j].u || 0) < 60000) j++;
+      i = j; t = at - (L[j] && L[j].k === 'w' ? L[j].u || 0 : 0); fin = at;
+    }
+    const b = L[i];
+    if (!b) return n - (fin || L[L.length - 1].z || 0) < 18e5 ? { k: 'fin' } : null;
+    if (S.p && n - S.p > 432e5) return null;
+    const passe = Math.max(0, (S.p || n) - t);
+    return { k: b.k === 'w' ? 'w' : 'pause', n: b.n, i: i, fige: !!S.p, reste: t > n && !S.p ? t - n : b.d - passe, part: passe / b.d, attend: t > n && !S.p && !b.u };
+  }
+  function coinMaj() {
+    const s = lireSession(), cadre = cadres.pomodoro, visible = cadre && !cadre.hidden;
+    if (visible) { avant = s && s.k + s.i; if (s && s.k === 'fin') finVue = true; }
+    if (s && s.k !== 'fin') finVue = false;
+    if (!s || visible || (s.k === 'fin' && finVue)) { coin.hidden = true; coin.classList.remove('annonce'); if (!s) avant = null; return; }
+    const cle = s.k + s.i, change = avant !== null && cle !== avant; avant = cle;
+    if (change) { coin.classList.add('annonce'); clearTimeout(minuteur); minuteur = setTimeout(function () { coin.classList.remove('annonce'); coinMaj(); }, 12000); }
+    const x = Math.max(0, Math.ceil(s.reste / 1000)), h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60);
+    const temps = (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x % 60).padStart(2, '0'), dit = coin.classList.contains('annonce');
+    txt.textContent = s.k === 'fin' ? 'Session terminée' : s.attend ? 'Début dans ' + temps : (dit ? (s.k === 'pause' ? 'C’est la pause ' : 'On reprend : ' + s.n + ' ') : s.k === 'pause' ? 'Pause ' : '') + temps + (s.fige ? ' ⏸' : '');
+    jauge.style.transform = 'scaleX(' + (s.k === 'fin' || s.attend ? 0 : Math.min(1, s.part)) + ')';
+    coin.dataset.k = s.k; coin.setAttribute('aria-label', 'Ouvrir le Pomodoro, ' + txt.textContent); coin.hidden = false;
+  }
+  coin.addEventListener('click', function () {
+    const o = OUTILS[1], libre = !ouvert && !/(^|\s)(sommet-ouvert|seance-ouverte|cours-ouvert)(\s|$)/.test(html.className) && !document.querySelector('.cours-panneau:not([hidden]),.cj-visio:not([hidden])');
+    if (libre) ouvrir(o); else ouvrirDessus(o);
+    coinMaj();
+  });
+  coinMaj(); setInterval(coinMaj, 500); document.addEventListener('visibilitychange', coinMaj);
 })();
 
 /* ===== Épure : l'app réduite à l'essentiel =====

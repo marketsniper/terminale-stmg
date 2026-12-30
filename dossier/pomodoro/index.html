@@ -131,7 +131,7 @@ const agir=(m,f)=>{hist.push({s:JSON.stringify(S),at:T()});if(hist.length>30)his
 const annuler=()=>{const h=hist.pop();if(!h)return;const N=S;S=JSON.parse(h.s);const meme=N.t0===S.t0&&N.p===S.p&&N.i===S.i;if(!meme){const x=T()-h.at;if(S.t0<=h.at)S.t0+=x;if(S.p)S.p+=x}maj('C\'est annulé.')};
 const maj=m=>{save();plan();vu=null;tick();dire(m||'')};
 const dire=m=>{$('msg').textContent=m;$('undo').hidden=!hist.length};
-const vue=x=>{['pre','run','fin'].forEach(i=>$(i).hidden=i!==x);$('ret').hidden=parent===window};
+const vue=x=>{['pre','run','fin'].forEach(i=>$(i).hidden=i!==x);$('ret').hidden=parent===window;$('ret').textContent=x==='run'?'‹ Retour à mes révisions':'‹ STMG'};
 /* Son : sonneries programmées à l'avance, elles sonnent même si l'onglet est derrière */
 let ac=null,nodes=[];
 const beep=(w,l)=>l.forEach((f,o)=>{const s=ac.createOscillator(),g=ac.createGain(),t=w+o*.17;s.type='triangle';s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.45);s.connect(g).connect(ac.destination);s.start(t);s.stop(t+.5);nodes.push(s)});
@@ -194,7 +194,7 @@ let vu=null,hum='';
 const branche=()=>S.b.map((b,i)=>[b,i]).filter(x=>x[0].k==='w').map(([b,i])=>{const o=b.ok,p=i<S.i,col=i===S.i?'#e2371d':!p?'#86b84f':o===2?'#e2371d':o===1?'#f08a24':o===0?'#9a8478':'#f2b6a4';return`<li data-i="${i}" class="${i===S.i?'now':''}">${mini(col)}<b>${esc(b.n)}</b><small>${i===S.i?'en cours':p?(o===2?'mûre':o===1?'à moitié':o===0?'pas fait':'à valider'):'à venir'}</small></li>`}).join('');
 const dernier=()=>{for(let j=S.i-1;j>=0;j--)if(S.b[j].k==='w'&&S.b[j].u>=M)return j;return -1};
 const tete=()=>{const b=cur();if(!b)return fini();vue('run');document.body.dataset.k=b.k;const w=b.k==='w',att=attend();
-$('ti').textContent=att?'Ça commence bientôt':b.n;$('go').textContent=att?'Premier bloc : '+b.n+'.':w?'Un seul objectif, sans téléphone.':b.k==='repas'?'Va manger, loin de l\'écran.':'Lève-toi, bois de l\'eau, regarde au loin.';
+$('ti').textContent=att?'Ça commence bientôt':b.n;$('go').textContent=att?'Premier bloc : '+b.n+'.':w?'Un seul objectif, sans téléphone.'+(parent!==window?' Retourne à tes fiches, le minuteur te suit dans le coin.':''):b.k==='repas'?'Va manger, loin de l\'écran.':'Lève-toi, bois de l\'eau, regarde au loin.';
 const a=dernier();$('ver').hidden=a<0||(w&&S.b[a].ok!==undefined);if(a>=0){const x=S.b[a];$('vq').textContent='Alors, '+x.n+(x.chap?' (« '+x.chap+' »)':'')+' ?';document.querySelectorAll('#vb button').forEach(q=>q.setAttribute('aria-pressed',x.ok===+q.dataset.v))}
 $('trav').hidden=!w;if(w){if(document.activeElement!==$('obj'))$('obj').value=b.chap||'';garde(()=>{$('steps').innerHTML=b.s.map((s,j)=>`<div class="st"><label><input type="checkbox" id="st${j}" data-s="${j}" ${b.f[j]?'checked':''}><span>${esc(s)}</span></label><button data-del="${j}" aria-label="Enlever l'étape ${esc(s)}">×</button></div>`).join('')})}
 $('skip').hidden=att;$('skip').className=w?'gr':'cta';$('play').className=w||att?'cta':'gr';$('skip').style.order=w?0:-1;$('skip').textContent=w?'J\'ai fini':S.b[S.i+1]?'Reprendre le travail':'Terminer';$('brk').hidden=!w||att;$('prec').hidden=S.i<1;$('reco').hidden=att;
