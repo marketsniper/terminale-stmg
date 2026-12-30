@@ -44,26 +44,42 @@ h2{font-size:22px;font-weight:800;margin:28px 0 12px}p{margin:0 0 14px;max-width
 .regl{display:flex;flex-wrap:wrap;gap:0 40px}
 .sem{display:flex;gap:7px;font-size:14px;font-weight:700;margin-top:18px}.sem span{width:42px;text-align:center}.sem i{display:grid;place-items:center;height:42px;border-radius:13px;background:var(--soft);font-style:normal;font-size:18px;font-weight:800;margin-bottom:3px}.sem .f i{background:#d92f1a;color:#fff}.sem .a i{box-shadow:inset 0 0 0 3px var(--ink)}
 details{margin-top:30px}summary{font-size:19px;font-weight:800;cursor:pointer;min-height:46px;display:flex;align-items:center;gap:8px}summary::after{content:"▾"}details[open]>summary::after{content:"▴"}summary::-webkit-details-marker{display:none}
-.li{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.2fr);gap:6px 14px;align-items:center;padding:8px 0;font-weight:700;font-variant-numeric:tabular-nums}.li.past b{opacity:.6}.li.rest{font-weight:500;padding:2px 0}
-.li2{display:grid;grid-template-columns:minmax(0,1fr) 84px 46px;gap:8px;margin-bottom:12px}.li2 .se{grid-column:1/-1}.li2 button{padding:0}#ed label{display:block;max-width:220px;font-weight:700;margin-bottom:16px}
 #msg{font-weight:700;min-height:26px;margin:12px 0 0}
 @media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr);gap:14px}#tom{max-width:330px}#tom2{max-width:190px}.pre .duo>div:last-child{order:-1}.mats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}.mat{font-size:14px;min-height:98px;padding:9px;border-width:4px}.mat svg{width:34px}.li{grid-template-columns:104px minmax(0,1fr)}.li input{grid-column:1/-1}.row .cta{width:100%}.row button:not(.cta){flex:1 1 auto}.br li b{display:none}#t{font-size:76px}}
+/* réglages, liste des blocs, corrections */
+.gr{min-height:62px;border-radius:20px}button:disabled{opacity:.35;cursor:default}
+.pas{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.pas div{display:grid;grid-template-columns:46px minmax(74px,auto) 46px;align-items:center;gap:2px 4px;background:var(--soft);border-radius:18px;padding:8px 6px 6px}.pas span{grid-column:1/-1;text-align:center;font-size:15px;font-weight:700}.pas b{text-align:center;font-size:20px;font-variant-numeric:tabular-nums}.pas button{font-size:24px;padding:0;background:none}
+.lan{align-items:center;margin-top:26px}.lan p{font-weight:700;margin:0 0 4px}.lan input{width:auto;min-height:40px;margin-left:6px}
+#tom+.reg{justify-content:center}#t.long{font-size:clamp(48px,8vw,82px)}
+#trav{margin-bottom:4px}#obj{margin-bottom:10px}.st label{display:flex;gap:14px;align-items:center;flex:1;min-height:44px;cursor:pointer}.st{padding:4px 6px 4px 16px;cursor:default}.st button{background:none;font-size:22px;padding:0;width:44px}
+.brk{align-items:center}.brk span{font-weight:700}.msg{display:flex;align-items:center;gap:12px;min-height:46px;margin-top:12px}.msg p{margin:0;min-height:0}.msg button{background:var(--cta);color:var(--cti);flex:none}#nx{margin-top:4px}.cor{margin-top:10px}
+.lis{display:grid;gap:8px}.bl{display:grid;grid-template-columns:124px minmax(0,1fr) 160px 268px;gap:8px 14px;align-items:center;background:var(--card);border-radius:16px;padding:8px 12px 8px 16px;border-left:9px solid var(--c)}.bl.past{grid-template-columns:124px minmax(0,1fr) auto auto;border-left-color:transparent;background:none}.bl.now{box-shadow:0 0 0 3px var(--ink)}
+.hr{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}.nm{display:flex;gap:8px;overflow-wrap:anywhere}.bl select,.bl input{width:100%;border:0;border-radius:12px;background:var(--soft);min-height:44px;padding:6px 10px;font:700 16px ui-rounded,"SF Pro Rounded",system-ui,sans-serif;color:var(--ink)}.bl option{color:#000;background:#fff}
+.dr{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:3px;align-items:center}.dr input{text-align:center;padding:6px 0;appearance:textfield;-moz-appearance:textfield}.dr input::-webkit-inner-spin-button{appearance:none}.dr button,.ou button{min-height:44px;padding:0;min-width:42px;font-size:19px;background:none}.ou{display:flex;justify-content:flex-end;gap:2px}.ou button[data-a=go]{font-size:15px;background:var(--soft);padding:0 12px}
+@media(min-width:1040px){.pre .duo{padding:0 0 14px}#tom2{max-width:215px}.mats{grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}.mat{font-size:14px;padding:8px;border-width:4px;min-height:104px}}
+@media(max-width:760px){#cmd{display:flex;flex-direction:column}#trav{order:1;margin-top:14px}.bl .ou:has([data-a=go]){grid-column:1/-1}.bl .ou button[data-a=go]{margin-right:auto}.seg{display:flex}.seg button{flex:1 1 auto;min-width:0;padding:8px 6px;font-size:16px}.pas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pas div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pas b{grid-column:1/-1;font-size:18px}.pas button{grid-row:3}.bl{grid-template-columns:minmax(0,1fr) auto;padding:10px 10px 8px 14px}.bl .hr{grid-column:1/-1}.bl .nm{grid-column:1/-1}.dr{grid-template-columns:40px 52px 40px}.bl.past{grid-template-columns:minmax(0,1fr) auto auto}.nm{flex-wrap:wrap}.row.reg button{flex:0 1 auto}.brk span{flex:1 1 100%}.brk button{flex:1 1 0!important;padding:8px 4px}.ou button{min-width:38px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body><div class="w">
-<div class="top"><button id="ret" hidden>‹ STMG</button><button id="bk" hidden>‹ Retour</button><button id="snd" aria-pressed="false">Activer le son</button></div>
-<main id="pre" class="pre" hidden><div class="duo"><div><h1>Tu bosses quoi ?</h1><p id="pi"></p><div class="sem" id="sem" aria-label="Tomates récoltées cette semaine"></div></div><div id="tom2" aria-hidden="true"></div></div>
+<div class="top"><button id="ret" hidden>‹ STMG</button><button id="snd" aria-pressed="false">Activer le son</button></div>
+<main id="pre" class="pre" hidden><div class="duo"><div><h1>Tu bosses quoi ?</h1><p id="pi"></p><div class="sem" id="sem" aria-label="Tomates récoltées cette semaine"></div><div class="row" id="rap"><button id="repr">Reprendre la session arrêtée</button><button id="refaire">Refaire ma dernière session</button></div></div><div id="tom2" aria-hidden="true"></div></div>
 <div class="mats" id="mats"></div>
-<div class="regl"><div><h2>Rythme</h2><div class="seg" id="ry"></div></div><div><h2>Nombre de blocs</h2><div class="seg" id="nb"></div></div></div>
-<div class="row"><button class="cta" id="lance"></button><button id="perso" style="min-height:62px;border-radius:20px">Composer mon programme</button></div><p id="fp" style="font-weight:700;margin-top:12px"></p></main>
-<main id="run" hidden><div class="duo"><div id="tom"><div id="dess"></div><div id="in"><div id="t" role="timer">--:--</div><div id="sub"></div></div></div>
-<div><h1 id="ti"></h1><p id="go"></p><div id="ver" hidden><p style="font-weight:700;margin-bottom:8px" id="vq"></p><div class="ver" id="vb"><button data-v="2">Terminé</button><button data-v="1">À moitié</button><button data-v="0">Pas fait</button></div></div>
-<input type="text" id="obj" maxlength="80" placeholder="Mon objectif précis pour ce bloc" aria-label="Mon objectif précis pour ce bloc" style="margin-bottom:12px"><div id="steps"></div>
-<div class="row"><button class="cta" id="play"></button><button id="skip">Passer</button><button id="more">+ 5 min</button></div><p id="nx"></p><p id="msg" aria-live="polite"></p></div></div>
+<h2>Combien de temps ?</h2><div class="seg" id="du"></div>
+<div class="pas" id="pas"></div>
+<div id="orw"><h2>Ordre des matières</h2><div class="seg" id="or"><button data-o="suite">À la suite</button><button data-o="alt">En alternant</button></div></div>
+<div class="row lan"><button class="cta" id="lance">C'est parti</button><div><p id="fp"></p><label>Commencer à <input type="time" id="deb"></label></div></div>
+<h2>Ta session, bloc par bloc</h2><div class="lis" id="lp"></div><div class="row"><button data-add="w" data-c="p">+ Travail</button><button data-add="pause" data-c="p">+ Pause</button></div></main>
+<main id="run" hidden><div class="duo"><div><div id="tom"><div id="dess"></div><div id="in"><div id="t" role="timer">--:--</div><div id="sub"></div></div></div><div class="row reg"><button id="m5" aria-label="Enlever 5 minutes">− 5 min</button><button id="p5" aria-label="Ajouter 5 minutes">+ 5 min</button></div></div>
+<div id="cmd"><h1 id="ti"></h1><p id="go"></p><div id="ver" hidden><p style="font-weight:700;margin-bottom:8px" id="vq"></p><div class="ver" id="vb"><button data-v="2">Terminé</button><button data-v="1">À moitié</button><button data-v="0">Pas fait</button></div></div>
+<div id="trav"><input type="text" id="obj" maxlength="80" placeholder="Mon objectif précis pour ce bloc" aria-label="Mon objectif précis pour ce bloc"><div id="steps"></div><input type="text" id="ste" maxlength="80" placeholder="Ajouter une étape, puis Entrée" aria-label="Ajouter une étape"></div>
+<div class="row"><button class="cta" id="play"></button><button id="skip" class="gr"></button></div>
+<div class="row brk" id="brk"><span>Pause de</span><button data-p="5">5 min</button><button data-p="10">10 min</button><button data-p="15">15 min</button><button data-p="30">30 min</button></div>
+<div class="row cor"><button id="prec">‹ Bloc précédent</button><button id="reco">Recommencer ce bloc</button></div>
+<div class="msg"><p id="msg" aria-live="polite"></p><button id="undo" hidden>Annuler</button></div><p id="nx"></p></div></div>
 <ol class="br" id="br" aria-label="Tes blocs de travail"></ol>
-<details><summary>Tout le programme</summary><div id="ol"></div><div class="row"><button id="mod">Modifier</button><button id="stop">Arrêter la session</button></div></details></main>
-<main id="fin" hidden><div class="duo"><div><h1 id="ft"></h1><p id="fx"></p><ol class="br" id="br2"></ol><div class="row"><button class="cta" id="copy">Copier mon bilan</button><button id="neuf" style="min-height:62px;border-radius:20px">Nouvelle session</button></div><p id="msg2" aria-live="polite"></p></div><div id="tom3" aria-hidden="true"></div></div></main>
-<form id="ed" hidden><h1>Mon programme</h1><label>Je commence à<input type="time" id="deb" required style="margin-top:5px"></label><div id="lig"></div><div class="row"><button type="button" id="aw">+ Travail</button><button type="button" id="ap">+ Pause</button></div><div class="row"><button class="cta" type="submit">Enregistrer</button><button type="button" id="ann" style="min-height:62px;border-radius:20px">Annuler</button></div></form>
-</div><script>{
+<details id="det"><summary>Modifier le programme</summary><div class="lis" id="lr"></div><div class="row"><button data-add="w" data-c="r">+ Travail</button><button data-add="pause" data-c="r">+ Pause</button><button id="stop">Arrêter la session</button></div></details></main>
+<main id="fin" hidden><div class="duo"><div><h1 id="ft"></h1><p id="fx"></p><ol class="br" id="br2"></ol><div class="row"><button class="cta" id="enc">Encore un bloc</button><button class="gr" id="copy">Copier mon bilan</button></div><div class="row"><button id="prec2">‹ Revenir au dernier bloc</button><button id="neuf">Nouvelle session</button></div><p id="msg2" aria-live="polite" style="margin-top:12px"></p></div><div id="tom3" aria-hidden="true"></div></div></main>
+</div>
+<script>{
 const $=i=>document.getElementById(i),M=60000,KEY='stmg-pomodoro',KP='stmg-pomodoro-prog',KH='stmg-pomodoro-h';
 const E1=["Apprendre un chapitre","Le réciter sans la fiche"];
 /* matières : nom, couleur, dessin, étapes proposées, reconnaissance d'un nom saisi à la main */
@@ -90,84 +106,137 @@ const tomate=(v,anneau)=>`<svg class="tomate" viewBox="0 0 400 392" aria-hidden=
 /* couleur d'une tomate de la branche : verte à venir, rouge en cours, puis selon le bilan du bloc */
 const mini=c=>`<svg viewBox="0 0 400 392" aria-hidden="true"><path d="${CORPS}" fill="${c}" stroke="#fff" stroke-width="24"/>${FEUILLE}</svg>`;
 const lire=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pl=(n,m)=>n+' '+m+(n>1?'s':'');
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pl=(n,m)=>n+' '+m+(n>1?'s':''),T=()=>Date.now(),borne=(v,a,b)=>Math.min(b,Math.max(a,v));
 const iso=(n=0)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.toLocaleDateString('fr-CA')};
-const hm=t=>{const d=new Date(t);return d.getHours()+'h'+String(d.getMinutes()).padStart(2,'0')};
+const hm=t=>{const d=new Date(t);return d.getHours()+'h'+String(d.getMinutes()).padStart(2,'0')},duree=ms=>{const m=Math.round(ms/M),h=Math.floor(m/60);return h?h+' h'+(m%60?' '+String(m%60).padStart(2,'0'):''):m+' min'};
 const mat=n=>D.find(d=>d[4].test(n));
-/* S = session du jour : b blocs, start, dur, paused, chap (objectifs), steps, ok (2 terminé, 1 à moitié, 0 pas fait) ; H = tomates mûres par jour */
-let S=lire(KEY),H=lire(KH)||{},B=[];
-if(S&&S.day===iso()&&S.dur){if(!S.b){const P=lire(KP);if(P&&P.b&&P.b.length===S.dur.length)S.b=P.b;else S=null}if(S)for(const i in S.ok)if(S.ok[i]===true)S.ok[i]=2}else S=null;
-if(S)B=S.b;
-const save=()=>S?ecrire(KEY,S):(()=>{try{localStorage.removeItem(KEY)}catch(e){}})();
-const now=()=>S.paused||Date.now(),at=i=>S.start+S.dur.slice(0,i).reduce((a,b)=>a+b,0);
-const cur=()=>{const n=now();if(n<S.start)return -1;for(let i=0;i<B.length;i++)if(n<at(i+1))return i;return B.length};
-const W=()=>B.map((b,i)=>i).filter(i=>B[i].k==='w');
-const vue=x=>{['pre','run','fin','ed'].forEach(i=>$(i).hidden=i!==x);$('ret').hidden=parent===window||x==='ed';$('bk').hidden=x!=='ed'};
-/* Son : les sonneries sont programmées à l'avance, elles sonnent même si l'onglet est derrière */
+const etapes=n=>{const m=mat(n);return m?[...m[3]]:[]};
+/* Un bloc : k (w travail, pause, repas), n nom, d durée prévue, u temps déjà passé, s étapes, f étapes faites, chap objectif, ok (2 terminé, 1 à moitié, 0 pas fait), a et z heures réelles.
+   S : b blocs, i bloc en cours, t0 instant où le bloc aurait commencé sans interruption, p instant où le minuteur a été figé, base tomates du jour avant cette session. */
+const bloc=(k,n,min,s)=>({k,n,d:min*M,u:0,s:k==='w'?(s||etapes(n)):[],f:[]});
+let H=lire(KH)||{},S=lire(KEY),hist=[];
+/* session enregistrée par l'ancienne version */
+if(S&&S.dur){const V=S,P=lire(KP),b=V.b||(P&&P.b&&P.b.length===V.dur.length?P.b:null);S=null;if(b&&V.day===iso()){const n=V.paused||T();let t=V.start,i=0;const L=b.map((x,j)=>{const o=V.ok[j];return{k:x.k,n:x.n,d:V.dur[j],u:0,s:x.s||[],f:(x.s||[]).map((_,q)=>!!V.steps[j+'-'+q]),chap:V.chap[j]||'',ok:o===true?2:o}});while(i<L.length&&n>=t+L[i].d){L[i].u=L[i].d;L[i].a=t;t+=L[i].d;L[i].z=t;i++}S={v:2,day:V.day,b:L,i,t0:t,p:V.paused||0,base:Math.max(0,(H[V.day]||0)-L.filter(x=>x.ok===2).length)}}}
+if(S&&(!S.b||!S.b.length))S=null;
+const cur=()=>S.b[S.i],passe=()=>Math.max(0,(S.p||T())-S.t0),reste=()=>cur().d-passe(),attend=()=>S.i<S.b.length&&!S.p&&S.t0>T()+500&&!cur().u;
+const save=()=>{if(!S)return;const n=S.b.filter(b=>b.ok===2).length;H[S.day]=S.base+n;ecrire(KH,H);ecrire(KEY,S)};
+const quitter=at=>{const b=cur();if(b){b.u=Math.min(b.d,Math.max(0,(S.p||at)-S.t0));b.z=at}};
+const entrer=(j,at)=>{S.i=j;S.p=0;const b=cur();if(b){S.t0=at-b.u;if(!b.a)b.a=at}};
+/* bloc suivant : un travail déjà fini est sauté, une pause repart de zéro */
+const suivant=at=>{quitter(at);let j=S.i+1;while(S.b[j]&&S.b[j].k==='w'&&S.b[j].d-S.b[j].u<M)j++;if(S.b[j]&&S.b[j].k!=='w')S.b[j].u=0;entrer(j,at)};
+/* bloc précédent : on retrouve le temps qu'il restait, au moins 5 minutes */
+const precedent=()=>{const at=T();quitter(at);const c=cur();if(c&&c.k!=='w')c.u=0;const b=S.b[S.i-1];b.d=b.u+Math.max(b.d-b.u,5*M);delete b.ok;entrer(S.i-1,at)};
+/* chaque action passe par ici et peut être annulée ; si l'action avait touché au minuteur, on le retrouve exactement où il était */
+const agir=(m,f)=>{hist.push({s:JSON.stringify(S),at:T()});if(hist.length>30)hist.shift();f();maj(m)};
+const annuler=()=>{const h=hist.pop();if(!h)return;const N=S;S=JSON.parse(h.s);const meme=N.t0===S.t0&&N.p===S.p&&N.i===S.i;if(!meme){const x=T()-h.at;if(S.t0<=h.at)S.t0+=x;if(S.p)S.p+=x}maj('C\'est annulé.')};
+const maj=m=>{save();plan();vu=null;tick();dire(m||'')};
+const dire=m=>{$('msg').textContent=m;$('undo').hidden=!hist.length};
+const vue=x=>{['pre','run','fin'].forEach(i=>$(i).hidden=i!==x);$('ret').hidden=parent===window};
+/* Son : sonneries programmées à l'avance, elles sonnent même si l'onglet est derrière */
 let ac=null,nodes=[];
 const beep=(w,l)=>l.forEach((f,o)=>{const s=ac.createOscillator(),g=ac.createGain(),t=w+o*.17;s.type='triangle';s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.45);s.connect(g).connect(ac.destination);s.start(t);s.stop(t+.5);nodes.push(s)});
-const plan=()=>{if(!ac)return;nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];if(!S||S.paused)return;for(let i=0;i<=B.length;i++){const w=(at(i)-Date.now())/1000;if(w>0)beep(ac.currentTime+w,B[i]&&B[i].k==='w'?[523,659,784]:[784,659,523])}};
+const plan=()=>{if(!ac)return;nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];if(!S||S.arret||S.p||!cur())return;let w=(S.t0+cur().d-T())/1000;if(attend())beep(ac.currentTime+(S.t0-T())/1000,[523,659,784]);for(let j=S.i;j<S.b.length;j++){if(j>S.i)w+=(S.b[j].d-(S.b[j].k==='w'?S.b[j].u:0))/1000;const n=S.b[j+1];if(w>0)beep(ac.currentTime+w,n&&n.k==='w'?[523,659,784]:[784,659,523])}};
+/* ---- la liste des blocs, la même avant et pendant la session ---- */
+const ligne=(c,L,j,i)=>{const b=L[j],id=c+j,w=b.k==='w',m=D.some(d=>d[0]===b.n);
+if(j<i)return`<div class="bl past ${w?'':'rest'}"><span class="hr" data-h="${j}"></span><b class="nm">${esc(b.n||'Travail')}</b><span class="et">${w?({2:'terminé',1:'à moitié',0:'pas fait'}[b.ok]||(b.u<M?'sauté':'à valider')):''}</span>${w?`<button data-a="again" data-j="${j}" id="${id}g">Reprendre</button>`:''}</div>`;
+return`<div class="bl ${w?'':'rest'} ${j===i?'now':''}" style="--c:${w?(mat(b.n)||[0,'#7a4a3a'])[1]:'#2f8a42'}"><span class="hr" data-h="${j}"></span><span class="nm">${w?`<select data-a="n" data-j="${j}" id="${id}n" aria-label="Matière">${D.map(d=>`<option ${d[0]===b.n?'selected':''}>${d[0]}</option>`).join('')}<option value="" ${m?'':'selected'}>Autre…</option></select>${m?'':`<input type="text" data-a="x" data-j="${j}" id="${id}x" maxlength="40" placeholder="Nom du bloc" aria-label="Nom du bloc" value="${esc(b.n)}">`}`:`<b>${esc(b.n)}</b>`}</span>
+<span class="dr"><button data-a="moins" data-j="${j}" id="${id}-" aria-label="5 minutes de moins">−</button><input type="number" min="1" max="600" data-a="d" data-j="${j}" id="${id}d" aria-label="Durée en minutes" value="${Math.round(b.d/M)}"><button data-a="plus" data-j="${j}" id="${id}+" aria-label="5 minutes de plus">+</button></span>
+<span class="ou">${j===i?'<b>en cours</b>':`${i>=0?`<button data-a="go" data-j="${j}" id="${id}g">Commencer</button>`:''}<button data-a="up" data-j="${j}" id="${id}u" aria-label="Monter" ${j-1<=i?'disabled':''}>↑</button><button data-a="down" data-j="${j}" id="${id}b" aria-label="Descendre" ${j===L.length-1?'disabled':''}>↓</button><button data-a="del" data-j="${j}" id="${id}s" aria-label="Supprimer">×</button>`}</span></div>`};
+const garde=f=>{const a=document.activeElement,id=a&&a.id;f();const e=id&&$(id);if(e&&e!==document.activeElement)e.focus({preventScroll:true})};
+const liste=(c,L,i)=>garde(()=>{$('l'+c).innerHTML=L.map((_,j)=>ligne(c,L,j,i)).join('')});
+/* heures : réelles pour le passé, calculées pour la suite ; elles se décalent toutes seules quand le minuteur est figé */
+const heures=()=>{let t=attend()?S.t0:T();const r=S.b.map((b,j)=>{if(j<S.i)return[b.a||0,b.z||0];if(j===S.i){const q=S.b[j-1],a=attend()?S.t0:Math.max(b.a||t,q&&q.z||0);t+=reste();return[a,t]}const a=t;t+=b.d-(b.k==='w'?b.u:0);return[a,t]});r.fin=t;return r};
+const ecrireHeures=(c,h)=>$('l'+c).querySelectorAll('[data-h]').forEach(e=>{const x=h[e.dataset.h],v=x&&x[0]?hm(x[0])+' - '+hm(x[1]):'';if(e.textContent!==v)e.textContent=v});
+/* une modification de la liste ; i = bloc en cours (-1 avant de commencer) */
+const modif=(L,i,a,j,v)=>{const b=L[j];if(a==='n'){b.n=v;b.s=etapes(v);b.f=[]}else if(a==='x')b.n=v.trim();else if(a==='del')L.splice(j,1);else if(a==='up'||a==='down'){const o=a==='up'?j-1:j+1;[L[j],L[o]]=[L[o],b]}
+else{let d=a==='d'?Math.round(+v)*M:b.d+(a==='plus'?5:-5)*M;if(!(d>0))d=a==='d'?b.d:M;b.d=borne(d,(j===i?passe():b.u)+M,600*M)}};
+const ajoute=(L,k)=>{const w=L.filter(b=>b.k==='w').pop();L.push(k==='w'?bloc('w',w?w.n:G.m[0]||D[0][0],G.t):bloc('pause','Pause',G.p))};
 /* ---- préparer ---- */
-const R=[[25,5,15],[50,10,30],[90,20,40]];let G=Object.assign({m:[],r:1,n:3},lire('stmg-pomodoro-choix'));
-const composer=()=>{const [t,p,l]=R[G.r],b=[],L=G.m.length?G.m:[D[0][0]];for(let i=0;i<G.n;i++){const n=L[i%L.length],d=D.find(x=>x[0]===n)||D[0];if(i)b.push(i%4===0||(t===50&&i%3===0)?{k:'pause',n:'Grande pause',d:l}:{k:'pause',n:'Pause',d:p});b.push({k:'w',n,d:t,s:d[3]})}return b};
+let G=Object.assign({m:[],t:50,p:10,n:2,T:120,o:'suite'},(x=>x&&x.t?x:{m:x&&x.m||[]})(lire('stmg-pomodoro-choix'))),PB=[],perso=false,hdeb='';
+/* une durée totale donne le nombre de blocs ; si ça ne tombe pas juste, le travail s'ajuste par 5 minutes */
+let base=[G.bt||G.t,G.bp||G.p];
+const caler=()=>{if(!G.T)return;const [t,p]=base,X=G.T;let n=Math.max(1,G.m.length,Math.round(X/(t+p)));G.p=p;if(n*(t+p)!==X&&X/n-p>t*1.25)n++;while(n>1&&(X-(n-1)*p)/n<5)n--;G.n=n;G.t=n*(t+p)===X?t:Math.max(5,Math.floor((X-(n-1)*p)/n/5)*5)};
+const composer=()=>{const L=G.m.length?G.m:[],b=[];if(!L.length)return b;const n=Math.max(G.n,1);for(let i=0;i<n;i++){const x=G.o==='alt'?L[i%L.length]:L[Math.min(L.length-1,Math.floor(i*L.length/n))];if(i&&G.p)b.push(bloc('pause','Pause',G.p));b.push(bloc('w',x,G.t))}return b};
+const debut=()=>{if(!hdeb)return T();const d=new Date();d.setHours(...hdeb.split(':').map(Number),0,0);return Math.max(+d,T())};
 const semaine=()=>{const lu=(new Date().getDay()+6)%7;return'LMMJVSD'.split('').map((l,i)=>{const n=H[iso(i-lu)]||0;return`<span class="${n?'f ':''}${i===lu?'a':''}"><i>${n||''}</i>${l}</span>`}).join('')};
-const pre=()=>{vue('pre');document.body.dataset.k='w';document.title='Pomodoro';$('tom2').innerHTML=tomate('travail');$('sem').innerHTML=semaine();
+const pas=(k,nom,v,u)=>`<div><span>${nom}</span><button data-s="${k}" data-x="-1" id="s${k}-" aria-label="${nom} : moins">−</button><b>${v}${u}</b><button data-s="${k}" data-x="1" id="s${k}+" aria-label="${nom} : plus">+</button></div>`;
+const bilanPre=()=>{const w=PB.filter(b=>b.k==='w'),tot=PB.reduce((a,b)=>a+b.d,0),s=debut();$('lance').disabled=!w.length;$('lance').style.opacity=w.length?1:.45;const eg=w.length&&w.every(b=>b.d===w[0].d);
+$('fp').textContent=w.length?(eg?w.length+' × '+duree(w[0].d):duree(w.reduce((a,b)=>a+b.d,0)))+' de travail. Fin à '+hm(s+tot)+'.':'Touche une matière pour commencer.';let t=s;ecrireHeures('p',PB.map(b=>[t,t+=b.d]))};
+const pre=()=>{vue('pre');document.body.dataset.k='w';document.title='Pomodoro';if(!$('tom2').firstChild)$('tom2').innerHTML=tomate('travail');$('sem').innerHTML=semaine();
 const tot=Object.keys(H).filter(d=>d>=iso(-((new Date().getDay()+6)%7))).reduce((a,d)=>a+H[d],0);$('pi').textContent=tot?pl(tot,'tomate')+(tot>1?' mûres':' mûre')+' cette semaine. Un bloc terminé, une tomate de plus.':'Choisis tes matières dans l\'ordre. Un bloc terminé, une tomate mûre.';
-$('mats').innerHTML=D.map(d=>{const i=G.m.indexOf(d[0]);return`<button class="mat" style="--c:${d[1]}" data-m="${d[0]}" aria-pressed="${i>=0}"><svg viewBox="0 0 100 100" aria-hidden="true">${d[2]}</svg>${d[0]}${i>=0?`<em>${i+1}</em>`:''}</button>`}).join('');
-$('ry').innerHTML=R.map((r,i)=>`<button data-r="${i}" aria-pressed="${G.r===i}">${r[0]} / ${r[1]}</button>`).join('');$('nb').innerHTML=[1,2,3,4,5,6].map(n=>`<button data-n="${n}" aria-pressed="${G.n===n}">${n}</button>`).join('');
-const b=composer(),d=b.reduce((a,x)=>a+x.d,0);$('lance').textContent='C\'est parti';$('lance').disabled=!G.m.length;$('lance').style.opacity=G.m.length?1:.45;$('fp').textContent=G.m.length?'Fin à '+hm(Date.now()+d*M)+', dont '+b.reduce((a,x)=>a+(x.k==='w'?x.d:0),0)+' minutes de travail.':'Touche au moins une matière.'};
-const garder=()=>{ecrire('stmg-pomodoro-choix',G);const y=scrollY;pre();scrollTo(0,y)};
-const demarrer=(b,start)=>{B=b;S={day:iso(),start,dur:b.map(x=>x.d*M),paused:0,steps:{},chap:{},ok:{},b};save();shown=null;plan();tick();scrollTo(0,0)};
-$('mats').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m,a=G.m.includes(m);G.m=a?G.m.filter(x=>x!==m):[...G.m,m];if(!a&&G.m.length>G.n)G.n=Math.min(6,G.m.length);garder();$('mats').querySelector(`[data-m="${m}"]`).focus({preventScroll:true})};
-$('ry').onclick=e=>{if(e.target.dataset.r){G.r=+e.target.dataset.r;garder()}};$('nb').onclick=e=>{if(e.target.dataset.n){G.n=+e.target.dataset.n;garder()}};
-$('lance').onclick=()=>{if(G.m.length)demarrer(composer(),Date.now())};
+const der=lire(KP);$('repr').hidden=!(S&&S.arret);$('refaire').hidden=!(der&&der.b&&der.b.length);$('rap').hidden=$('repr').hidden&&$('refaire').hidden;
+garde(()=>{$('mats').innerHTML=D.map((d,q)=>{const i=G.m.indexOf(d[0]);return`<button class="mat" id="ma${q}" style="--c:${d[1]}" data-m="${d[0]}" aria-pressed="${i>=0}"><svg viewBox="0 0 100 100" aria-hidden="true">${d[2]}</svg>${d[0]}${i>=0?`<em>${i+1}</em>`:''}</button>`}).join('');
+$('du').innerHTML=[60,90,120,180,240].map(x=>`<button id="du${x}" data-t="${x}" aria-pressed="${G.T===x&&!perso}">${duree(x*M)}</button>`).join('');
+$('pas').innerHTML=pas('t','Travail',G.t,' min')+pas('p','Pause',G.p,' min')+pas('n','Blocs',G.n,'')});
+$('orw').hidden=G.m.length<2||G.n<=G.m.length;$('or').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',G.o===b.dataset.o));$('deb').value=hdeb;
+if(!perso)PB=composer();liste('p',PB,-1);bilanPre()};
+const regle=()=>{perso=false;caler();G.bt=base[0];G.bp=base[1];ecrire('stmg-pomodoro-choix',G);const y=scrollY;pre();scrollTo(0,y)};
+const demarrer=(b,at)=>{const j=iso(),g=H[j]||0;b=b.filter(x=>x.d>0);b.forEach(x=>{if(!x.n)x.n='Travail'});S={v:2,day:j,b,i:0,t0:at,p:0,base:g};b[0].a=at;ecrire(KP,{b:b.map(x=>({k:x.k,n:x.n,d:Math.round(x.d/M),s:x.s}))});hist=[];$('det').open=false;maj();scrollTo(0,0)};
+$('mats').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m,a=G.m.includes(m);G.m=a?G.m.filter(x=>x!==m):[...G.m,m];if(!G.T)G.n=Math.max(G.n,G.m.length);regle()};
+$('du').onclick=e=>{if(e.target.dataset.t){G.T=+e.target.dataset.t;regle()}};
+$('pas').onclick=e=>{const {s,x}=e.target.dataset;if(!s)return;const q=s==='n'?1:5;G[s]=borne(s==='n'?G.n+ +x:Math.round((G[s]+q*x)/q)*q,s==='p'?0:s==='n'?1:5,s==='n'?12:s==='p'?60:240);G.T=0;if(s!=='n')base=[G.t,G.p];regle()};
+$('or').onclick=e=>{if(e.target.dataset.o){G.o=e.target.dataset.o;regle()}};$('deb').oninput=e=>{hdeb=e.target.value;bilanPre()};
+$('lance').onclick=()=>{if(PB.some(b=>b.k==='w'))demarrer(PB,debut())};
+$('refaire').onclick=()=>{const P=lire(KP);PB=P.b.map(x=>bloc(x.k,x.n,x.d,x.s));perso=true;pre();$('lance').scrollIntoView({block:'center'})};
+$('repr').onclick=()=>{const x=T()-S.arret;if(S.t0<=S.arret)S.t0+=x;if(S.p)S.p+=x;delete S.arret;hist=[];maj('Session reprise là où tu l\'avais laissée.');scrollTo(0,0)};
+/* clics dans les deux listes */
+['p','r'].forEach(c=>{const L=()=>c==='p'?PB:S.b;
+$('l'+c).addEventListener('click',e=>{const x=e.target.closest('button[data-a]');if(!x)return;const a=x.dataset.a,j=+x.dataset.j;
+if(c==='p'){perso=true;modif(PB,-1,a,j);liste('p',PB,-1);bilanPre();return}
+const b=S.b[j],nom=b.n||'Travail';
+if(a==='go')agir(nom+' commence maintenant.',()=>{const at=T();quitter(at);const o=cur();if(o&&o.k!=='w')o.u=0;if(b.k!=='w'||b.d-b.u<M)b.u=0;entrer(j,at)});
+else if(a==='again')agir('On reprend '+nom+'.',()=>{const at=T(),r=b.d-b.u;quitter(at);const o=cur();if(o&&o.k!=='w')o.u=0;S.b.splice(S.i,0,{...bloc('w',b.n,0,[...b.s]),d:r>=5*M?r:25*M,f:[...b.f],chap:b.chap});entrer(S.i,at)});
+else agir(a==='del'?nom+' est supprimé.':a==='plus'||a==='moins'?'Durée modifiée.':'Ordre modifié.',()=>modif(S.b,S.i,a,j))});
+$('l'+c).addEventListener('change',e=>{const {a,j}=e.target.dataset;if(!a)return;const v=e.target.value;if(c==='p'){perso=true;modif(PB,-1,a,+j,v);liste('p',PB,-1);bilanPre()}else agir('Programme modifié.',()=>modif(S.b,S.i,a,+j,v));if(a==='n'&&!v){const x=$(c+j+'x');if(x)x.focus()}})});
+document.querySelectorAll('[data-add]').forEach(x=>x.onclick=()=>{const k=x.dataset.add;if(x.dataset.c==='p'){perso=true;ajoute(PB,k);liste('p',PB,-1);bilanPre()}else agir(k==='w'?'Bloc ajouté à la fin.':'Pause ajoutée à la fin.',()=>ajoute(S.b,k))});
 /* ---- la session ---- */
-let shown=null,hum='';
-const branche=c=>W().map(i=>{const o=S.ok[i],past=i<c,col=i===c?'#e2371d':!past?'#86b84f':o===2?'#e2371d':o===1?'#f08a24':o===0?'#9a8478':'#f2b6a4';return`<li class="${i===c?'now':''}">${mini(col)}<b>${esc(B[i].n)}</b><small>${i===c?'en cours':past?(o===2?'mûre':o===1?'à moitié':o===0?'pas fait':'à valider'):hm(at(i))}</small></li>`}).join('');
-const prog=c=>{$('ol').innerHTML=B.map((b,i)=>`<div class="li ${b.k!=='w'?'rest ':''}${i<c?'past':''}"><span>${hm(at(i))} - ${hm(at(i+1))}</span><b>${esc(b.n)}</b>${b.k==='w'&&S.chap[i]?`<span style="font-weight:500">${esc(S.chap[i])}</span>`:''}</div>`).join('')+`<p style="font-weight:700;margin-top:10px">Fin à ${hm(at(B.length))}.</p>`};
-const avantDernier=c=>{const l=W().filter(i=>i<c);return l.length?l[l.length-1]:-1};
-const tete=c=>{const b=B[c];if(!b&&c>=0)return fini();vue('run');document.body.dataset.k=b?b.k:'w';const w=b&&b.k==='w';
-$('ti').textContent=b?b.n:'Ça commence bientôt';$('go').textContent=!b?'Téléphone dans une autre pièce. Premier bloc : '+B[0].n+'.':w?(b.g||'Un seul objectif, sans téléphone.'):b.k==='repas'?'Va manger, loin de l\'écran.':'Lève-toi, bois de l\'eau, regarde au loin.';
-const a=avantDernier(b?c:0);$('ver').hidden=!b||w||a<0;if(a>=0){$('vq').textContent='Alors, '+B[a].n+(S.chap[a]?' (« '+S.chap[a]+' »)':'')+' ?';document.querySelectorAll('#vb button').forEach(x=>x.setAttribute('aria-pressed',S.ok[a]===+x.dataset.v))}
-$('obj').hidden=!w;if(w)$('obj').value=S.chap[c]||'';$('steps').innerHTML=w&&b.s?b.s.map((s,j)=>`<label class="st"><input type="checkbox" id="s${c}-${j}" data-s="${c}-${j}" ${S.steps[c+'-'+j]?'checked':''}><span>${esc(s)}</span></label>`).join(''):'';
-$('skip').hidden=$('more').hidden=!b;$('skip').textContent=w?'J\'ai fini avant':'Reprendre le travail';const nx=B[c+1];$('nx').textContent=nx?'Ensuite : '+nx.n+', '+nx.d+' min':b?'C\'est le dernier bloc.':'';$('br').innerHTML=branche(c);prog(c)};
-const tick=()=>{if(!S||!$('ed').hidden)return;const c=cur();if(c!==shown){shown=c;hum='';tete(c)}if(c>=B.length)return;const n=now(),b=B[c],left=(c<0?S.start:at(c+1))-n,s=Math.ceil(left/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),tx=(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0');
-$('t').textContent=tx;$('sub').textContent=S.paused?'en pause':c<0?'avant '+hm(S.start):'jusqu\'à '+hm(at(c+1));$('play').textContent=c<0?'Commencer maintenant':S.paused?'Reprendre':'Mettre en pause';
-const v=S.paused?'stop':!b||b.k==='w'?'travail':b.k;if(v!==hum){hum=v;$('dess').innerHTML=tomate(v,true)}const f=b?100*(1-left/S.dur[c]):0;$('ann2').setAttribute('stroke-dasharray',Math.max(.01,f)+' 100');document.title=tx+' '+(b?b.n:'Pomodoro')};
-const upd=()=>{save();plan();shown=null;tick()};
-const valider=(i,v)=>{const o=S.ok[i];S.ok[i]=v;const d=S.day;H[d]=Math.max(0,(H[d]||0)+(v===2?1:0)-(o===2?1:0));ecrire(KH,H);save()};
-$('vb').onclick=e=>{const v=e.target.dataset.v;if(v===undefined)return;const c=cur(),i=avantDernier(c);valider(i,+v);tete(c);$('msg').textContent=v==='2'?'Une tomate mûre de plus.':v==='1'?'Note ce qu\'il reste, tu le reprendras demain.':'Ça arrive. On repart sur le bloc suivant.'};
-$('play').onclick=()=>{const c=cur();if(c<0)S.start=Date.now();else if(S.paused){S.dur[c]+=Date.now()-S.paused;S.paused=0}else S.paused=Date.now();$('msg').textContent='';upd()};
-$('skip').onclick=()=>{const c=cur();if(!B[c])return;if(S.paused){S.dur[c]+=Date.now()-S.paused;S.paused=0}S.dur[c]=Math.max(1,Date.now()-at(c));$('msg').textContent='';if(B[c].k==='w'&&S.ok[c]===undefined)valider(c,2);upd()};
-$('more').onclick=()=>{const c=cur();if(B[c]){S.dur[c]+=5*M;upd();$('msg').textContent='Tu finiras à '+hm(at(B.length))+'.'}};
-$('obj').oninput=e=>{const c=cur();if(B[c]&&B[c].k==='w'){S.chap[c]=e.target.value;save()}};
-$('steps').onchange=e=>{const k=e.target.dataset.s;if(k){S.steps[k]=e.target.checked;save()}};
-let sur=0;$('stop').onclick=()=>{if(!sur){sur=1;$('stop').textContent='Vraiment arrêter ?';setTimeout(()=>{sur=0;$('stop').textContent='Arrêter la session'},4000);return}sur=0;$('stop').textContent='Arrêter la session';S=null;B=[];save();plan();pre();scrollTo(0,0)};
-/* ---- la fin : les blocs non validés se touchent pour être validés ---- */
-const fini=()=>{vue('fin');document.body.dataset.k='fin';document.title='Pomodoro terminé';const l=W(),n=l.filter(i=>S.ok[i]===2).length,min=Math.round(l.reduce((a,i)=>a+S.dur[i],0)/M);$('tom3').innerHTML=tomate('fin');
-$('ft').textContent=n?pl(n,'tomate')+(n>1?' mûres !':' mûre !'):'Session terminée';$('fx').textContent=(min>=60?Math.floor(min/60)+' h '+String(min%60).padStart(2,'0'):min+' min')+' de travail. '+(l.some(i=>S.ok[i]===undefined)?'Touche une tomate pâle pour dire si le bloc est terminé.':'Touche une tomate pour changer son état.');
-$('br2').innerHTML=branche(B.length);[...$('br2').children].forEach((x,j)=>{const i=l[j];x.style.cursor='pointer';x.tabIndex=0;x.setAttribute('role','button');x.onclick=()=>{const o=S.ok[i];valider(i,o===undefined?2:o===2?1:o===1?0:2);fini();$('br2').children[j].focus({preventScroll:true})};x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.click()}}})};
-$('copy').onclick=async()=>{const x='Mon bilan du jour :\n'+W().map(i=>{const b=B[i],s=b.s||[];return`- ${b.n} : ${S.chap[i]||'objectif non noté'}, étapes ${s.filter((_,j)=>S.steps[i+'-'+j]).length}/${s.length}, ${S.ok[i]===2?'terminé':S.ok[i]===1?'à moitié':S.ok[i]===0?'pas fait':'non validé'}`}).join('\n');try{await navigator.clipboard.writeText(x);$('msg2').textContent='Bilan copié.'}catch(e){$('msg2').textContent=x}};
-$('neuf').onclick=()=>{S=null;B=[];save();pre();scrollTo(0,0)};
-/* ---- composer ou modifier le programme ---- */
-let E=[];
-const lignes=()=>{$('lig').innerHTML=E.map((b,i)=>`<div class="li2"><input type="text" id="n${i}" data-e="${i}" data-c="n" maxlength="60" required aria-label="Nom du bloc" value="${esc(b.n)}"><input type="number" id="d${i}" data-e="${i}" data-c="d" min="1" max="240" required aria-label="Durée en minutes" value="${b.d}"><button type="button" data-x="${i}" aria-label="Supprimer ${esc(b.n)}">×</button>${b.k==='w'?`<input class="se" type="text" id="e${i}" data-e="${i}" data-c="s" aria-label="Étapes" placeholder="Étapes, séparées par ;" value="${esc((b.s||[]).join(' ; '))}">`:''}</div>`).join('')};
-const editer=(b,h)=>{E=b.map(x=>({...x,s:x.s&&[...x.s]}));$('deb').value=h;lignes();vue('ed');scrollTo(0,0)};
-const h24=t=>new Date(t).toTimeString().slice(0,5);
-$('perso').onclick=()=>{const P=lire(KP);editer(P&&P.b&&P.b.length?P.b:composer(),h24(Date.now()))};$('mod').onclick=()=>editer(B.map((b,i)=>({...b,d:Math.max(1,Math.round(S.dur[i]/M))})),h24(S.start));
-$('ann').onclick=$('bk').onclick=()=>{if(S){shown=null;vue('run');tick()}else pre()};
-$('aw').onclick=()=>{E.push({k:'w',n:'Nouvelle matière',d:50,s:[]});lignes()};$('ap').onclick=()=>{E.push({k:'pause',n:'Pause',d:10});lignes()};
-$('ed').addEventListener('input',e=>{const {e:i,c}=e.target.dataset;if(i===undefined)return;const v=e.target.value;E[i][c]=c==='d'?+v:c==='s'?v.split(';').map(x=>x.trim()).filter(Boolean):v});
-$('lig').onclick=e=>{const i=e.target.dataset.x;if(i!==undefined){E.splice(i,1);lignes()}};
-$('ed').onsubmit=e=>{e.preventDefault();if(!E.some(b=>b.k==='w'))return;const O=B,A=S,d=new Date();d.setHours(...$('deb').value.split(':').map(Number),0,0);E.forEach(b=>{if(b.k==='w'&&!(b.s&&b.s.length)){const m=mat(b.n);b.s=m?m[3]:[]}});ecrire(KP,{h:$('deb').value,b:E});
-/* l'heure affichée est à la minute : si elle n'a pas changé, on garde l'instant exact */
-const st=A&&h24(A.start)===$('deb').value?A.start:Math.abs(d-Date.now())<M?Date.now():+d;$('ed').hidden=true;demarrer(E,st);
-if(A){B.forEach((b,i)=>{if(!O[i]||O[i].n!==b.n)return;if(A.chap[i])S.chap[i]=A.chap[i];if(A.ok[i]!==undefined)S.ok[i]=A.ok[i];if((O[i].s||[]).join()===(b.s||[]).join())(b.s||[]).forEach((_,j)=>{if(A.steps[i+'-'+j])S.steps[i+'-'+j]=true})});upd()}};
+let vu=null,hum='';
+const branche=()=>S.b.map((b,i)=>[b,i]).filter(x=>x[0].k==='w').map(([b,i])=>{const o=b.ok,p=i<S.i,col=i===S.i?'#e2371d':!p?'#86b84f':o===2?'#e2371d':o===1?'#f08a24':o===0?'#9a8478':'#f2b6a4';return`<li data-i="${i}" class="${i===S.i?'now':''}">${mini(col)}<b>${esc(b.n)}</b><small>${i===S.i?'en cours':p?(o===2?'mûre':o===1?'à moitié':o===0?'pas fait':'à valider'):'à venir'}</small></li>`}).join('');
+const dernier=()=>{for(let j=S.i-1;j>=0;j--)if(S.b[j].k==='w'&&S.b[j].u>=M)return j;return -1};
+const tete=()=>{const b=cur();if(!b)return fini();vue('run');document.body.dataset.k=b.k;const w=b.k==='w',att=attend();
+$('ti').textContent=att?'Ça commence bientôt':b.n;$('go').textContent=att?'Premier bloc : '+b.n+'.':w?'Un seul objectif, sans téléphone.':b.k==='repas'?'Va manger, loin de l\'écran.':'Lève-toi, bois de l\'eau, regarde au loin.';
+const a=dernier();$('ver').hidden=a<0||(w&&S.b[a].ok!==undefined);if(a>=0){const x=S.b[a];$('vq').textContent='Alors, '+x.n+(x.chap?' (« '+x.chap+' »)':'')+' ?';document.querySelectorAll('#vb button').forEach(q=>q.setAttribute('aria-pressed',x.ok===+q.dataset.v))}
+$('trav').hidden=!w;if(w){if(document.activeElement!==$('obj'))$('obj').value=b.chap||'';garde(()=>{$('steps').innerHTML=b.s.map((s,j)=>`<div class="st"><label><input type="checkbox" id="st${j}" data-s="${j}" ${b.f[j]?'checked':''}><span>${esc(s)}</span></label><button data-del="${j}" aria-label="Enlever l'étape ${esc(s)}">×</button></div>`).join('')})}
+$('skip').hidden=att;$('skip').className=w?'gr':'cta';$('play').className=w||att?'cta':'gr';$('skip').style.order=w?0:-1;$('skip').textContent=w?'J\'ai fini':S.b[S.i+1]?'Reprendre le travail':'Terminer';$('brk').hidden=!w||att;$('prec').hidden=S.i<1;$('reco').hidden=att;
+const nx=S.b[S.i+1];$('nx').textContent=nx?'Ensuite : '+(nx.n||'Travail')+', '+duree(nx.d-(nx.k==='w'?nx.u:0))+'.':'C\'est le dernier bloc.';$('br').innerHTML=branche();liste('r',S.b,S.i)};
+const tick=()=>{if(!S||S.arret)return;let auto=false;while(cur()&&!S.p&&T()>=S.t0+cur().d){suivant(S.t0+cur().d);auto=true}if(auto){hist=[];save();vu=null;dire('')}
+const b=cur(),cle=S.i+(b&&attend()?'a':'');if(cle!==vu){vu=cle;hum='';tete()}if(!b)return;
+const att=attend(),l=att?S.t0-T():reste(),s=Math.ceil(l/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),tx=(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0'),H2=heures();
+$('t').textContent=tx;$('t').className=h?'long':'';$('sub').textContent=S.p?'minuteur figé':att?'avant '+hm(S.t0):'jusqu\'à '+hm(H2[S.i][1]);$('play').textContent=att?'Commencer maintenant':S.p?'Relancer':b.k==='w'?'Mettre en pause':'Figer le minuteur';ecrireHeures('r',H2);
+const v=S.p?'stop':b.k==='w'?'travail':b.k==='repas'?'repas':'pause';if(v!==hum){hum=v;$('dess').innerHTML=tomate(v,true)}$('ann2').setAttribute('stroke-dasharray',Math.max(.01,att?0:100*passe()/b.d)+' 100');document.title=tx+' '+b.n};
+$('vb').onclick=e=>{const v=e.target.dataset.v;if(v===undefined)return;const j=dernier();agir(v==='2'?'Une tomate mûre de plus.':v==='1'?'Note ce qu\'il reste, ou touche « Reprendre » dans le programme.':'Ça arrive. On repart sur le bloc suivant.',()=>{S.b[j].ok=+v})};
+const figer=()=>{if(!S||!cur())return;if(attend())agir('C\'est parti.',()=>{S.t0=T();cur().a=S.t0});else if(S.p)agir('Ça repart.',()=>{S.t0+=T()-S.p;S.p=0});else agir('Le minuteur attend, prends ton temps.',()=>{S.p=T()})};
+$('play').onclick=figer;
+$('skip').onclick=()=>{const w=cur().k==='w';agir(w?'Bloc terminé.':'On s\'y remet.',()=>{if(w)cur().ok=2;suivant(T())})};
+/* pause glissée au milieu d'un travail : le travail garde le temps qu'il lui restait */
+$('brk').onclick=e=>{const p=+e.target.dataset.p;if(p)agir('Pause de '+p+' min. Ton travail reprendra où tu l\'as laissé.',()=>{const at=T();quitter(at);S.b.splice(S.i,0,bloc('pause','Pause',p));entrer(S.i,at)})};
+$('prec').onclick=()=>agir('Retour au bloc précédent.',precedent);
+$('reco').onclick=()=>agir('Le bloc repart de zéro.',()=>{const at=T();cur().u=0;cur().a=at;S.t0=at;S.p=0});
+const ajuste=x=>agir(x>0?'5 minutes de plus.':'5 minutes de moins.',()=>{const b=cur();b.d=borne(b.d+x*M,passe()+M,600*M)});$('m5').onclick=()=>ajuste(-5);$('p5').onclick=()=>ajuste(5);
+$('undo').onclick=annuler;
+$('obj').oninput=e=>{const b=cur();if(b){b.chap=e.target.value;save()}};
+$('steps').onchange=e=>{const j=e.target.dataset.s;if(j!==undefined){cur().f[j]=e.target.checked;save()}};
+$('steps').onclick=e=>{const j=e.target.dataset.del;if(j!==undefined)agir('Étape enlevée.',()=>{const b=cur();b.f=b.s.map((_,q)=>!!b.f[q]);b.s.splice(j,1);b.f.splice(j,1)})};
+$('ste').onkeydown=e=>{const v=e.target.value.trim();if(e.key!=='Enter'||!v)return;e.preventDefault();e.target.value='';agir('Étape ajoutée.',()=>cur().s.push(v))};
+$('stop').onclick=()=>{S.arret=T();hist=[];save();plan();perso=false;pre();scrollTo(0,0)};
+/* ---- la fin ---- */
+const fini=()=>{vue('fin');document.body.dataset.k='fin';document.title='Pomodoro terminé';const l=S.b.filter(b=>b.k==='w'),n=l.filter(b=>b.ok===2).length;if(!$('tom3').firstChild)$('tom3').innerHTML=tomate('fin');
+$('ft').textContent=n?pl(n,'tomate')+(n>1?' mûres !':' mûre !'):'Session terminée';$('fx').textContent=duree(l.reduce((a,b)=>a+b.u,0))+' de travail. '+(l.some(b=>b.ok===undefined)?'Touche une tomate pâle pour dire si le bloc est terminé.':'Touche une tomate pour changer son état.');
+$('br2').innerHTML=branche();[...$('br2').children].forEach((x,q)=>{const b=S.b[x.dataset.i];x.style.cursor='pointer';x.tabIndex=0;x.setAttribute('role','button');x.onclick=()=>{b.ok=b.ok===undefined?2:b.ok===2?1:b.ok===1?0:2;save();fini();$('br2').children[q].focus({preventScroll:true})};x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.click()}}})};
+$('enc').onclick=()=>{const w=S.b.filter(b=>b.k==='w').pop();agir('C\'est reparti. Tu peux changer la matière dans « Modifier le programme ».',()=>{S.b.push(bloc('w',w?w.n:D[0][0],w?Math.round(w.d/M):50));entrer(S.b.length-1,T())});scrollTo(0,0)};
+$('prec2').onclick=()=>{agir('Retour au dernier bloc.',precedent);scrollTo(0,0)};
+$('copy').onclick=async()=>{const x='Mon bilan du jour :\n'+S.b.filter(b=>b.k==='w').map(b=>`- ${b.n} : ${b.chap||'objectif non noté'}, ${duree(b.u)}, étapes ${b.s.filter((_,j)=>b.f[j]).length}/${b.s.length}, ${b.ok===2?'terminé':b.ok===1?'à moitié':b.ok===0?'pas fait':'non validé'}`).join('\n');try{await navigator.clipboard.writeText(x);$('msg2').textContent='Bilan copié.'}catch(e){$('msg2').textContent=x}};
+const oublier=()=>{S=null;hist=[];try{localStorage.removeItem(KEY)}catch(e){}perso=false;$('msg2').textContent='';pre()};
+$('neuf').onclick=()=>{oublier();scrollTo(0,0)};
 $('snd').onclick=()=>{const b=$('snd');if(ac){ac.close();ac=null;nodes=[];b.textContent='Activer le son';b.setAttribute('aria-pressed','false');return}
 try{ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume();beep(ac.currentTime+.05,[523,659,784]);nodes=[];plan();b.textContent='Son activé';b.setAttribute('aria-pressed','true')}catch(e){ac=null;b.textContent='Son indisponible'}};
+/* espace = figer ou relancer */
+addEventListener('keydown',e=>{if(e.key===' '&&!$('run').hidden&&!/^(INPUT|SELECT|BUTTON|SUMMARY)$/.test(e.target.tagName)){e.preventDefault();figer()}});
 /* dans l'app STMG : retour, thème */
 if(parent!==window){$('ret').onclick=()=>parent.postMessage({source:'pomodoro',type:'fermer'},location.origin);
 try{const h=parent.document.documentElement,th=()=>{const t=h.dataset.theme;if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme};th();new MutationObserver(th).observe(h,{attributes:true,attributeFilter:['data-theme']})}catch(e){}}
-const neufJour=()=>{if(S&&S.day!==iso()&&cur()>=B.length){S=null;B=[];save();pre()}};
-if(S){$('ed').hidden=true;tick()}else pre();setInterval(tick,250);setInterval(neufJour,60000);document.addEventListener('visibilitychange',()=>{neufJour();tick()});
+/* une session d'un autre jour ne revient pas, sauf si elle court encore passé minuit */
+const neufJour=()=>{if(S&&S.day!==iso()&&(S.arret||S.p||!cur()||T()>heures().fin))oublier();else if((!S||S.arret)&&!$('pre').hidden)bilanPre()};
+if(S&&S.day!==iso()&&(S.arret||S.p||!cur()||T()-S.t0>12*36e5)){S=null}
+if(S&&!S.arret)tick();else{caler();pre()}setInterval(tick,250);setInterval(neufJour,30000);document.addEventListener('visibilitychange',()=>{neufJour();tick()});
 }</script></body></html>
