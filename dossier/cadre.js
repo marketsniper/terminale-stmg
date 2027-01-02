@@ -402,8 +402,12 @@
   window.__stmgVraiFaux = function () {
     try {
       return [].concat.apply([], DATA.map(function (x) { return x.questions; })).filter(function (q) {
-        return q.type === 'vf' && !q.vars && q.explication;
-      }).map(function (q) { return { id: q.id, f: q.chap, q: q.q, v: q.bonne === true, r: q.explication }; });
+        if (q.vars || !q.explication) return false;
+        /* vrai/faux : seulement les phrases fausses, à corriger (une phrase vraie se devine une fois sur deux) */
+        if (q.type === 'vf') return q.bonne === false;
+        /* QCM posés sans leurs choix : on écarte ceux qui n'ont de sens qu'avec eux, et les simples définitions */
+        return q.type === 'qcm' && Array.isArray(q.options) && /\?\s*$/.test(q.q) && !/parmi|laquelle|lequel|lesquel|suivant|ci-dessous|ci-contre|\bvraie?\b|\bfauss?e?\b|exacte?\b|correcte?\b|pertinente?\b|ne .{0,40}\bpas\b|^qu[’']est-ce qu|^que signifie|^que désigne|combien d/i.test(q.q) && !/ci-dessus|toutes ces|aucune de|réponses? [a-d]\b/i.test(q.options.join(' '));
+      }).map(function (q) { return { id: q.id, t: q.type, f: q.chap, q: q.q, b: q.type === 'qcm' ? q.options[q.bonne] : '', r: q.explication }; });
     } catch (e) { return []; }
   };
   const bande = document.createElement('div'); bande.id = 'outils-bande';
